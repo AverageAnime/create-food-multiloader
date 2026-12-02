@@ -29,7 +29,7 @@ Information regarding compatibility with other mods can be found [here](https://
 
 Information on versions prior to 2.0.0 can be found [here](https://github.com/AverageAnime/create-food/wiki).
 
-### **Item Preview (3.1.0)**
+### **Item Preview (3.2.0)**
 ![fullprev320](https://github.com/user-attachments/assets/cb1b8044-b7bc-4656-8cf0-adcdd43a521c)
 ![bucketprev320](https://github.com/user-attachments/assets/39e319db-fc9d-486b-844d-2feca185945d)
 
