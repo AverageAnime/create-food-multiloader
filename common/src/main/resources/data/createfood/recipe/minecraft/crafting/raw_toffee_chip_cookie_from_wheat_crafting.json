@@ -8,7 +8,7 @@
             "tag": "c:sugar"
         },
         {
-            "item": "minecraft:water_bucket"
+            "tag": "c:dough_liquid_bucket"
         },
         {
             "tag": "c:toffee_chips"

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.2,
+  "ingredient": {
+    "tag": "c:whey_bottle"
+  },
+  "result": {
+    "count": 2,
+    "id": "createfood:whey_powder"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "createfood:enabled",
+      "id": "whey_powder"
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "createfood:enabled",
+      "id": "whey_powder"
+    }
+  ]
+}

@@ -50,6 +50,11 @@
         {
             "amount": 250,
             "id": "farmersrespite:melon_juice"
+        },
+        {
+            "item": {
+                "id": "createfood:fruit_pomace"
+            }
         }
     ]
 }

@@ -211,6 +211,22 @@
     "createfood:mini_graham_cracker_pie_crust": {
       "chance": 0.30,
       "can_villager_compost": true
+    },
+    "createfood:wheat_bran": {
+      "chance": 0.30,
+      "can_villager_compost": true
+    },
+    "createfood:bagasse": {
+      "chance": 0.50,
+      "can_villager_compost": true
+    },
+    "createfood:fruit_pomace": {
+      "chance": 0.65,
+      "can_villager_compost": true
+    },
+    "createfood:cacao_husk": {
+      "chance": 0.30,
+      "can_villager_compost": true
     }
   }
 }

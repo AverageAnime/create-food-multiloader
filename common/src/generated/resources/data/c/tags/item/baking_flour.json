@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:flours/wheat",
+      "required": false
+    },
+    {
+      "id": "#c:wheat_bran",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.75,
+  "ingredients": [
+    {
+      "tag": "c:chorus_fruit"
+    },
+    {
+      "tag": "c:fruit_pomace"
+    },
+    {
+      "tag": "c:sugar"
+    },
+    {
+      "tag": "c:sugar"
+    }
+  ],
+  "recipe_book_tab": "drinks",
+  "container": {
+    "count": 1,
+    "id": "minecraft:bucket"
+  },
+  "result": {
+    "count": 1,
+    "id": "createfood:chorus_fruit_jam_bucket"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "createfood:enabled",
+      "ids": [
+        "chorus_fruit_jam_bucket",
+        "fruit_pomace"
+      ]
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "farmersdelight"
+      ]
+    },
+    {
+      "condition": "createfood:enabled",
+      "ids": [
+        "chorus_fruit_jam_bucket",
+        "fruit_pomace"
+      ]
+    }
+  ]
+}

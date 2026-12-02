@@ -12,6 +12,12 @@
         {
             "amount": 500,
             "id": "createfood:blackstrap_molasses"
+        },
+        {
+            "count": 8,
+            "item": {
+                "id": "minecraft:sugar"
+            }
         }
     ],
     "neoforge:conditions": [

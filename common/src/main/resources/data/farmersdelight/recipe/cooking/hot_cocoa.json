@@ -25,7 +25,7 @@
     "experience": 1.0,
     "ingredients": [
         {
-            "tag": "c:drinks/milk"
+            "tag": "c:any_milk_containers"
         },
         {
             "tag": "c:sugar"

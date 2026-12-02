@@ -1,0 +1,46 @@
+{
+    "type": "farmersdelight:cutting",
+    "ingredients": [
+        {
+            "item": "minecraft:wheat"
+        }
+    ],
+    "tool": {
+        "tag": "c:tools/rolling_pin"
+    },
+    "result": [
+        {
+            "item": {
+                "id": "createfood:wheat_bran"
+            }
+        },
+        {
+            "chance": 0.25,
+            "item": {
+                "id": "minecraft:wheat_seeds"
+            }
+        }
+    ],
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:mod_loaded",
+            "modid": "farmersdelight"
+        },
+        {
+            "type": "createfood:enabled",
+            "id": "wheat_bran"
+        }
+    ],
+    "fabric:load_conditions": [
+        {
+            "condition": "fabric:all_mods_loaded",
+            "values": [
+                "farmersdelight"
+            ]
+        },
+        {
+            "condition": "createfood:enabled",
+            "id": "wheat_bran"
+        }
+    ]
+}

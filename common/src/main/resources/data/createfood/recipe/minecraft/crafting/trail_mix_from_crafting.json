@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "c:foods/berries"
+    },
+    {
+      "tag": "c:baking_chips"
+    },
+    {
+      "tag": "c:sweet_crumbs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createfood:trail_mix"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "createfood:enabled",
+      "id": "trail_mix"
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "createfood:enabled",
+      "id": "trail_mix"
+    }
+  ]
+}

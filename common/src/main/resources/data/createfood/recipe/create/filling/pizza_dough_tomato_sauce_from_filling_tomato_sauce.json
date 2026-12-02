@@ -6,10 +6,6 @@
         },
         {
             "type": "neoforge:mod_loaded",
-            "modid": "create_central_kitchen"
-        },
-        {
-            "type": "neoforge:mod_loaded",
             "modid": "delightfulcreators"
         },
         {
@@ -22,12 +18,6 @@
             "condition": "fabric:all_mods_loaded",
             "values": [
                 "create"
-            ]
-        },
-        {
-            "condition": "fabric:all_mods_loaded",
-            "values": [
-                "create_central_kitchen"
             ]
         },
         {

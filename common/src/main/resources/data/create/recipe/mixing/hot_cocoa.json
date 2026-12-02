@@ -50,6 +50,11 @@
         {
             "amount": 250,
             "id": "farmersrespite:hot_cocoa"
+        },
+        {
+            "item": {
+                "id": "createfood:cacao_husk"
+            }
         }
     ]
 }

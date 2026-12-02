@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "c:hot_dog_cheese"
+    },
+    {
+      "tag": "c:onion"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createfood:hot_dog_cheese_onion"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "createfood:enabled",
+      "id": "hot_dog_cheese_onion"
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "createfood:enabled",
+      "id": "hot_dog_cheese_onion"
+    }
+  ]
+}

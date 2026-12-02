@@ -40,6 +40,11 @@
         {
             "amount": 250,
             "id": "create:chocolate"
+        },
+        {
+            "item": {
+                "id": "createfood:cacao_husk"
+            }
         }
     ]
 }

@@ -15,10 +15,11 @@ public class PumpkinPieEvents {
     public static void onUseItemOnBlock(UseItemOnBlockEvent event) {
         UseOnContext ctx = event.getUseOnContext();
         if (ctx.getPlayer() == null) return;
+        // The real stack, not the BLOCK-phase copy -- see BowlPlacementEvents. (#69)
         boolean handled = PumpkinPieInteraction.tryPlace(
                 ctx.getPlayer(), ctx.getLevel(), ctx.getHand(),
                 ctx.getClickedPos(), ctx.getClickedFace(),
-                ctx.getItemInHand());
+                ctx.getPlayer().getItemInHand(ctx.getHand()));
         if (handled) {
             event.cancelWithResult(ItemInteractionResult.sidedSuccess(ctx.getLevel().isClientSide()));
         }

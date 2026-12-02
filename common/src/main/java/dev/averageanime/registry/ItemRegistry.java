@@ -110,6 +110,7 @@ class ItemRegistryA extends ItemRegistryBase {
     public static final ItemEntry APPLE_JAM_CHOCOLATE_DONUT           = food("apple_jam_chocolate_donut", 5, 1.2f, tips(null, "apple_jam_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(ANIMAL_CHARM, 600, 0, 0.35f));
     public static final ItemEntry APPLE_JAM_DONUT                     = food("apple_jam_donut", 4, 0.7f, tips(null, "apple_jam_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(ANIMAL_CHARM, 600, 0, 0.35f));
     public static final ItemEntry APPLE_JAM_SANDWICH                  = fastFood("apple_jam_sandwich", 6, 0.8f, tips(null, "apple_jam_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(ANIMAL_CHARM, 600, 0, 0.35f));
+    public static final ItemEntry APPLE_JAM_TART                      = food("apple_jam_tart", 6, 0.8f, tips(null, "apple_jam_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(ANIMAL_CHARM, 600, 0, 0.35f));
     public static final ItemEntry APPLE_JUICE_BOTTLE                  = bottle("apple_juice_bottle", 2, 1.2f, fx(ANIMAL_CHARM, 600, 0, 0.50f));
     public static final ItemEntry APPLE_MILKSHAKE_BOTTLE              = bottle("apple_milkshake_bottle", 5, 1.2f, fx(NOURISHMENT, 600), fx(ANIMAL_CHARM, 600, 0, 0.50f), fx(TUNDRA_STRIDER, 600, 0, 0.35f));
     public static final ItemEntry APPLE_POPSICLE                      = stickFood("apple_popsicle", 3, 0.5f, fx(ANIMAL_CHARM, 600, 0, 0.50f), fx(TUNDRA_STRIDER, 600, 0, 0.50f));
@@ -126,6 +127,7 @@ class ItemRegistryB extends ItemRegistryBase {
     public static final ItemEntry BACON_PIZZA_SLICE                   = food("bacon_pizza_slice", 6, 0.8f, tips(null, "bacon_ingredient"), fx(NOURISHMENT, 600), fx(WARMTH, 600, 0, 0.50f), fx(RECOVERING, 600, 0, 0.35f), fx(RAGING, 600, 0, 0.25f), fx(SATIATED_SHIELD, 600, 0, 0.20f), fx(MobEffects.HEALTH_BOOST, 600, 0, 0.20f));
     public static final ItemEntry BACON_SANDWICH                      = food("bacon_sandwich", 8, 0.8f, tips(null, "bacon_ingredient"), fx(NOURISHMENT, 1200), fx(RAGING, 900));
     public static final ItemEntry BACON_SANDWICH_LETTUCE              = food("bacon_sandwich_lettuce", 9, 0.8f, tips(null, "bacon_ingredient", "lettuce_ingredient"), fx(NOURISHMENT, 1200), fx(RAGING, 900), fx(REFRESHING, 900, 0, 0.50f));
+    public static final ItemEntry BAGASSE                             = plain("bagasse");
     public static final ItemEntry BAKED_POTATO_BUTTER                 = food("baked_potato_butter", 4, 0.8f, tips(null, "butter_ingredient"), fx(NOURISHMENT, 600), fx(LOZENGE, 600, 0, 0.50f), fx(VIGOR, 600, 0, 0.35f));
     public static final ItemEntry BAKED_POTATO_BUTTER_BACON           = food("baked_potato_butter_bacon", 5, 1.0f, tips(null, "butter_ingredient", "bacon_ingredient"), fx(NOURISHMENT, 600), fx(LOZENGE, 600, 0, 0.50f), fx(VIGOR, 600, 0, 0.35f), fx(RAGING, 600, 0, 0.25f));
     public static final ItemEntry BAKED_POTATO_BUTTER_CHEESE          = food("baked_potato_butter_cheese", 5, 0.9f, tips(null, "butter_ingredient", "cheese_ingredient"), fx(NOURISHMENT, 600), fx(LOZENGE, 600, 0, 0.50f), fx(VIGOR, 600, 0, 0.35f), fx(SATIATED_SHIELD, 600, 0, 0.25f));
@@ -136,6 +138,7 @@ class ItemRegistryB extends ItemRegistryBase {
     public static final ItemEntry BAKED_POTATO_BUTTER_SOUR_CREAM      = food("baked_potato_butter_sour_cream", 5, 0.9f, tips(null, "butter_ingredient", "sour_cream_ingredient"), fx(NOURISHMENT, 600), fx(LOZENGE, 600, 0, 0.50f), fx(ASTRINGENT, 600, 0, 0.35f), fx(VIGOR, 600, 0, 0.25f));
     public static final ItemEntry BAR_OF_DARK_CHOCOLATE               = food("bar_of_dark_chocolate", 7, 0.3f, fx(NOURISHMENT, 900), fx(STIMULATION, 900));
     public static final ItemEntry BAR_OF_WHITE_CHOCOLATE              = food("bar_of_white_chocolate", 5, 0.4f, fx(NOURISHMENT, 600), fx(SWEETENING, 600, 0, 0.50f));
+    public static final ItemEntry BATTER_BOWL                         = ingredientBowl("batter_bowl");
     public static final ItemEntry BEEF_BUN                            = food("beef_bun", 7, 0.6f);
     public static final ItemEntry BEEF_BUN_BACON                      = food("beef_bun_bacon", 9, 0.7f, tips(null, "bacon_ingredient"));
     public static final ItemEntry BEEF_BUN_BACON_LETTUCE              = food("beef_bun_bacon_lettuce", 9, 0.9f, tips(null, "bacon_ingredient", "lettuce_ingredient"));
@@ -219,6 +222,7 @@ class ItemRegistryB extends ItemRegistryBase {
     public static final ItemEntry BERRY_JAM_CHOCOLATE_DONUT           = food("berry_jam_chocolate_donut", 6, 1.2f, tips(null, "berry_jam_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(SWEET_HEART, 600, 0, 0.35f));
     public static final ItemEntry BERRY_JAM_DONUT                     = food("berry_jam_donut", 5, 0.6f, tips(null, "berry_jam_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(SWEET_HEART, 600, 0, 0.35f));
     public static final ItemEntry BERRY_JAM_SANDWICH                  = food("berry_jam_sandwich", 8, 0.6f, tips(null, "berry_jam_ingredient"), fx(NOURISHMENT, 1200), fx(SUGAR_RUSH, 900), fx(SWEET_HEART, 900, 0, 0.50f));
+    public static final ItemEntry BERRY_JAM_TART                      = food("berry_jam_tart", 6, 0.9f, tips(null, "berry_jam_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(SWEET_HEART, 600, 0, 0.35f));
     public static final ItemEntry BERRY_JUICE_BOTTLE                  = bottle("berry_juice_bottle", 2, 1.2f, fx(SWEET_HEART, 600, 0, 0.50f));
     public static final ItemEntry BERRY_MILKSHAKE_BOTTLE              = bottle("berry_milkshake_bottle", 5, 1.2f, fx(NOURISHMENT, 600), fx(SWEET_HEART, 600, 0, 0.50f), fx(TUNDRA_STRIDER, 600, 0, 0.35f));
     public static final ItemEntry BERRY_MUFFIN                        = food("berry_muffin", 3, 0.8f, tips(null, "berry_ingredient"), fx(SWEET_HEART, 600, 0, 0.50f));
@@ -233,6 +237,8 @@ class ItemRegistryB extends ItemRegistryBase {
     public static final ItemEntry BOILED_EGG                          = plainCr("boiled_egg", "eggshell");
     public static final ItemEntry BOILED_EGG_PEELED                   = fastFood("boiled_egg_peeled", 6, 0.1f);
     public static final ItemEntry BOILED_EGG_PEELED_SALT              = fastFood("boiled_egg_peeled_salt", 6, 0.1f, tips(null, "salt_ingredient"));
+    public static final ItemEntry BRAN_FLAKES                         = food("bran_flakes", 2, 0.5f);
+    public static final ItemEntry BRAN_FLAKES_BOWL_MILK               = bowlFoodCr("bran_flakes_bowl_milk", 7, 0.9f, tips(null, "bran_flakes_ingredient"), fx(NOURISHMENT, 900));
     public static final ItemEntry BREAD_CARROT                        = food("bread_carrot", 6, 0.5f, tips(null, "carrot_ingredient"), fx(NOURISHMENT, 600), fx(MobEffects.NIGHT_VISION, 600, 0, 0.50f));
     public static final ItemEntry BREAD_CRUMBS                        = plain("bread_crumbs");
     public static final ItemEntry BREAD_FRIED_EGG                     = food("bread_fried_egg", 7, 0.5f, tips(null, "fried_egg_ingredient"), fx(NOURISHMENT, 1200), fx(BONDING, 900));
@@ -270,6 +276,8 @@ class ItemRegistryB extends ItemRegistryBase {
     public static final ItemEntry BUTTERSCOTCH_APPLE_SLICE            = fastFood("butterscotch_apple_slice", 4, 0.5f, tips(null, "butterscotch_ingredient"), fx(NOURISHMENT, 600), fx(CHARISMA, 600, 0, 0.50f), fx(ANIMAL_CHARM, 600, 0, 0.35f));
     public static final ItemEntry BUTTERSCOTCH_BERRIES                = food("butterscotch_berries", 7, 0.8f, tips(null, "butterscotch_ingredient"), fx(NOURISHMENT, 900), fx(CHARISMA, 900), fx(SWEET_HEART, 900, 0, 0.50f));
     public static final ItemEntry BUTTERSCOTCH_CHIPS                  = plain("butterscotch_chips");
+    public static final ItemEntry BUTTERSCOTCH_CHIP_CANNOLI           = food("butterscotch_chip_cannoli", 6, 0.8f, tips(null, "ricotta_ingredient", "butterscotch_chips_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(CHARISMA, 600, 0, 0.35f));
+    public static final ItemEntry BUTTERSCOTCH_CHIP_CHOCOLATE_CANNOLI = food("butterscotch_chip_chocolate_cannoli", 7, 0.9f, tips(null, "ricotta_ingredient", "butterscotch_chips_ingredient"), fx(NOURISHMENT, 900), fx(SUGAR_RUSH, 900), fx(CHARISMA, 900, 0, 0.50f));
     public static final ItemEntry BUTTERSCOTCH_CHIP_CHOCOLATE_COOKIE  = food("butterscotch_chip_chocolate_cookie", 3, 0.7f, tips(null, "butterscotch_chips_ingredient"), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(CHARISMA, 600, 0, 0.35f));
     public static final ItemEntry BUTTERSCOTCH_CHIP_CHOCOLATE_MILKSHAKE_BOTTLE = bottle("butterscotch_chip_chocolate_milkshake_bottle", 6, 1.2f, tips(null, "butterscotch_chips_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(CHARISMA, 600, 0, 0.35f), fx(TUNDRA_STRIDER, 600, 0, 0.25f));
     public static final ItemEntry BUTTERSCOTCH_CHIP_COOKIE            = food("butterscotch_chip_cookie", 2, 0.6f, tips(null, "butterscotch_chips_ingredient"), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(CHARISMA, 600, 0, 0.35f));
@@ -298,13 +306,19 @@ class ItemRegistryC extends ItemRegistryBase {
     static void init() {}
 
     public static final ItemEntry CACAO_BUTTER                        = plain("cacao_butter");
+    public static final ItemEntry CACAO_HUSK                          = plain("cacao_husk");
+    public static final ItemEntry CACAO_HUSK_TEA_BOTTLE               = bottle("cacao_husk_tea_bottle", 2, 0.4f, fx(CAFFEINATED, 600, 0, 0.50f));
     public static final ItemEntry CACAO_NIBS                          = plain("cacao_nibs");
     public static final ItemEntry CANE_SYRUP_BOTTLE                   = bottle("cane_syrup_bottle", 1, 2.5f, fx(SUGAR_RUSH, 600, 0, 0.50f));
+    public static final ItemEntry CANNOLI                             = food("cannoli", 5, 0.9f, tips(null, "ricotta_ingredient"), fx(NOURISHMENT, 600));
+    public static final ItemEntry CANNOLI_SHELL                       = food("cannoli_shell", 2, 0.7f);
     public static final ItemEntry CARAMEL                             = fastFood("caramel", 1, 1.0f, fx(MobEffects.DAMAGE_BOOST, 600, 0, 0.50f));
     public static final ItemEntry CARAMEL_APPLE                       = food("caramel_apple", 7, 0.8f, tips(null, "caramel_ingredient"), fx(NOURISHMENT, 900), fx(MobEffects.DAMAGE_BOOST, 900), fx(ANIMAL_CHARM, 900, 0, 0.50f));
     public static final ItemEntry CARAMEL_APPLE_SLICE                 = fastFood("caramel_apple_slice", 4, 0.5f, fx(NOURISHMENT, 600), fx(MobEffects.DAMAGE_BOOST, 600, 0, 0.50f), fx(ANIMAL_CHARM, 600, 0, 0.35f));
     public static final ItemEntry CARAMEL_BERRIES                     = food("caramel_berries", 7, 0.8f, tips(null, "caramel_ingredient"), fx(NOURISHMENT, 900), fx(MobEffects.DAMAGE_BOOST, 900), fx(SWEET_HEART, 900, 0, 0.50f));
     public static final ItemEntry CARAMEL_CHIPS                       = plain("caramel_chips");
+    public static final ItemEntry CARAMEL_CHIP_CANNOLI                = food("caramel_chip_cannoli", 6, 0.8f, tips(null, "ricotta_ingredient", "caramel_chips_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(MobEffects.DAMAGE_BOOST, 600, 0, 0.35f));
+    public static final ItemEntry CARAMEL_CHIP_CHOCOLATE_CANNOLI      = food("caramel_chip_chocolate_cannoli", 7, 0.9f, tips(null, "ricotta_ingredient", "caramel_chips_ingredient"), fx(NOURISHMENT, 900), fx(SUGAR_RUSH, 900), fx(MobEffects.DAMAGE_BOOST, 900, 0, 0.50f));
     public static final ItemEntry CARAMEL_CHIP_CHOCOLATE_COOKIE       = food("caramel_chip_chocolate_cookie", 3, 0.7f, tips(null, "caramel_chips_ingredient"), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(MobEffects.DAMAGE_BOOST, 600, 0, 0.35f));
     public static final ItemEntry CARAMEL_CHIP_CHOCOLATE_MILKSHAKE_BOTTLE = bottle("caramel_chip_chocolate_milkshake_bottle", 6, 1.2f, tips(null, "caramel_chips_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(MobEffects.DAMAGE_BOOST, 600, 0, 0.35f), fx(TUNDRA_STRIDER, 600, 0, 0.25f));
     public static final ItemEntry CARAMEL_CHIP_COOKIE                 = food("caramel_chip_cookie", 2, 0.5f, tips(null, "caramel_chips_ingredient"), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(MobEffects.DAMAGE_BOOST, 600, 0, 0.35f));
@@ -394,7 +408,11 @@ class ItemRegistryC extends ItemRegistryBase {
     public static final ItemEntry CHOCOLATE_APPLE                     = food("chocolate_apple", 7, 1.0f, tips(null, "chocolate_ingredient"), fx(NOURISHMENT, 900), fx(SUGAR_RUSH, 900), fx(ANIMAL_CHARM, 900, 0, 0.50f));
     public static final ItemEntry CHOCOLATE_APPLE_SLICE               = fastFood("chocolate_apple_slice", 5, 0.7f, tips(null, "chocolate_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(ANIMAL_CHARM, 600, 0, 0.35f));
     public static final ItemEntry CHOCOLATE_BOTTLE                    = bottle("chocolate_bottle", 7, 0.4f, fx(NOURISHMENT, 900), fx(SUGAR_RUSH, 900));
+    public static final ItemEntry CHOCOLATE_CANNOLI                   = food("chocolate_cannoli", 6, 1.1f, tips(null, "ricotta_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f));
+    public static final ItemEntry CHOCOLATE_CANNOLI_SHELL             = food("chocolate_cannoli_shell", 3, 1.0f);
     public static final ItemEntry CHOCOLATE_CHIPS                     = plain("chocolate_chips");
+    public static final ItemEntry CHOCOLATE_CHIP_CANNOLI              = food("chocolate_chip_cannoli", 6, 1.1f, tips(null, "ricotta_ingredient", "chocolate_chips_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f));
+    public static final ItemEntry CHOCOLATE_CHIP_CHOCOLATE_CANNOLI    = food("chocolate_chip_chocolate_cannoli", 7, 0.9f, tips(null, "ricotta_ingredient", "chocolate_chips_ingredient"), fx(NOURISHMENT, 900), fx(SUGAR_RUSH, 900));
     public static final ItemEntry CHOCOLATE_CHIP_CHOCOLATE_COOKIE     = food("chocolate_chip_chocolate_cookie", 2, 0.9f, tips(null, "chocolate_chips_ingredient"), fx(SUGAR_RUSH, 600, 0, 0.50f));
     public static final ItemEntry CHOCOLATE_CHIP_CHOCOLATE_MILKSHAKE_BOTTLE = bottle("chocolate_chip_chocolate_milkshake_bottle", 5, 1.2f, tips(null, "chocolate_chips_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(TUNDRA_STRIDER, 600, 0, 0.35f));
     public static final ItemEntry CHOCOLATE_CHIP_ICE_CREAM_CONE       = fastFood("chocolate_chip_ice_cream_cone", 3, 1.2f, tips(null, "chocolate_chips_ingredient"), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(TUNDRA_STRIDER, 600, 0, 0.35f));
@@ -492,6 +510,7 @@ class ItemRegistryC extends ItemRegistryBase {
     public static final ItemEntry CHORUS_FRUIT_JAM_CHOCOLATE_DONUT    = food("chorus_fruit_jam_chocolate_donut", 6, 1.1f, tips(null, "chorus_fruit_jam_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(MobEffects.SLOW_FALLING, 600, 0, 0.35f), fx(MobEffects.JUMP, 600, 0, 0.25f));
     public static final ItemEntry CHORUS_FRUIT_JAM_DONUT              = food("chorus_fruit_jam_donut", 5, 0.7f, tips(null, "chorus_fruit_jam_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(MobEffects.SLOW_FALLING, 600, 0, 0.35f), fx(MobEffects.JUMP, 600, 0, 0.25f));
     public static final ItemEntry CHORUS_FRUIT_JAM_SANDWICH           = food("chorus_fruit_jam_sandwich", 9, 0.6f, tips(null, "chorus_fruit_jam_ingredient"), fx(NOURISHMENT, 1200), fx(SUGAR_RUSH, 900), fx(MobEffects.SLOW_FALLING, 900, 0, 0.50f), fx(MobEffects.JUMP, 900, 0, 0.35f));
+    public static final ItemEntry CHORUS_FRUIT_JAM_TART               = food("chorus_fruit_jam_tart", 7, 0.8f, tips(null, "chorus_fruit_jam_ingredient"), fx(NOURISHMENT, 900), fx(SUGAR_RUSH, 900), fx(MobEffects.SLOW_FALLING, 900, 0, 0.50f), fx(MobEffects.JUMP, 900, 0, 0.35f));
     public static final ItemEntry CHORUS_FRUIT_JUICE_BOTTLE           = bottle("chorus_fruit_juice_bottle", 3, 1.2f, fx(MobEffects.SLOW_FALLING, 600, 0, 0.50f), fx(MobEffects.JUMP, 600, 0, 0.35f));
     public static final ItemEntry CHORUS_FRUIT_MILKSHAKE_BOTTLE       = bottle("chorus_fruit_milkshake_bottle", 6, 1.2f, fx(NOURISHMENT, 600), fx(MobEffects.SLOW_FALLING, 600, 0, 0.50f), fx(TUNDRA_STRIDER, 600, 0, 0.35f), fx(MobEffects.JUMP, 600, 0, 0.25f));
     public static final ItemEntry CHORUS_FRUIT_MUFFIN                 = food("chorus_fruit_muffin", 4, 0.8f, tips(null, "chorus_fruit_ingredient"), fx(NOURISHMENT, 600), fx(MobEffects.SLOW_FALLING, 600, 0, 0.50f), fx(MobEffects.JUMP, 600, 0, 0.35f));
@@ -557,6 +576,8 @@ class ItemRegistryD extends ItemRegistryBase {
     public static final ItemEntry DARK_CHOCOLATE_BERRIES              = food("dark_chocolate_berries", 8, 1.0f, tips(null, "dark_chocolate_ingredient"), fx(NOURISHMENT, 900), fx(STIMULATION, 900), fx(SWEET_HEART, 900, 0, 0.50f));
     public static final ItemEntry DARK_CHOCOLATE_BOTTLE               = bottle("dark_chocolate_bottle", 8, 0.5f, fx(NOURISHMENT, 900), fx(STIMULATION, 900));
     public static final ItemEntry DARK_CHOCOLATE_CHIPS                = plain("dark_chocolate_chips");
+    public static final ItemEntry DARK_CHOCOLATE_CHIP_CANNOLI         = food("dark_chocolate_chip_cannoli", 7, 1.1f, tips(null, "ricotta_ingredient", "dark_chocolate_chips_ingredient"), fx(NOURISHMENT, 900), fx(SUGAR_RUSH, 900), fx(STIMULATION, 900, 0, 0.50f));
+    public static final ItemEntry DARK_CHOCOLATE_CHIP_CHOCOLATE_CANNOLI = food("dark_chocolate_chip_chocolate_cannoli", 7, 1.1f, tips(null, "ricotta_ingredient", "dark_chocolate_chips_ingredient"), fx(NOURISHMENT, 900), fx(SUGAR_RUSH, 900), fx(STIMULATION, 900, 0, 0.50f));
     public static final ItemEntry DARK_CHOCOLATE_CHIP_CHOCOLATE_COOKIE = food("dark_chocolate_chip_chocolate_cookie", 4, 0.8f, tips(null, "dark_chocolate_chips_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(STIMULATION, 600, 0, 0.35f));
     public static final ItemEntry DARK_CHOCOLATE_CHIP_CHOCOLATE_MILKSHAKE_BOTTLE = bottle("dark_chocolate_chip_chocolate_milkshake_bottle", 7, 1.2f, tips(null, "dark_chocolate_chips_ingredient"), fx(NOURISHMENT, 900), fx(SUGAR_RUSH, 900), fx(STIMULATION, 900, 0, 0.50f), fx(TUNDRA_STRIDER, 900, 0, 0.35f));
     public static final ItemEntry DARK_CHOCOLATE_CHIP_COOKIE          = food("dark_chocolate_chip_cookie", 3, 0.8f, tips(null, "dark_chocolate_chips_ingredient"), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(STIMULATION, 600, 0, 0.35f));
@@ -644,6 +665,8 @@ class ItemRegistryF extends ItemRegistryBase {
     public static final ItemEntry FRIED_EGG_HASH_BROWNS_SANDWICH      = food("fried_egg_hash_browns_sandwich", 10, 0.4f, tips(null, "fried_egg_ingredient", "hash_browns_ingredient"), fx(NOURISHMENT, 2400), fx(BONDING, 1200));
     public static final ItemEntry FRIED_EGG_PLATE                     = bowlFood("fried_egg_plate", 6, 0.6f, fx(NOURISHMENT, 600), fx(BONDING, 600, 0, 0.50f));
     public static final ItemEntry FRIED_PITA_BREAD                    = food("fried_pita_bread", 5, 0.5f, fx(NOURISHMENT, 600));
+    public static final ItemEntry FRUIT_LEATHER                       = fastFood("fruit_leather", 4, 0.2f);
+    public static final ItemEntry FRUIT_POMACE                        = plain("fruit_pomace");
     public static final ItemEntry FRUIT_SMOOTHIE_BOTTLE               = bottle("fruit_smoothie_bottle", 4, 1.2f, fx(NOURISHMENT, 600), fx(ANIMAL_CHARM, 600, 0, 0.50f));
 }
 
@@ -685,6 +708,7 @@ class ItemRegistryG extends ItemRegistryBase {
     public static final ItemEntry GLOW_BERRY_JAM_CHOCOLATE_DONUT      = food("glow_berry_jam_chocolate_donut", 6, 1.2f, tips(null, "glow_berry_jam_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(MobEffects.NIGHT_VISION, 600, 0, 0.35f), fx(MobEffects.GLOWING, 600, 0, 0.25f));
     public static final ItemEntry GLOW_BERRY_JAM_DONUT                = food("glow_berry_jam_donut", 5, 0.6f, tips(null, "glow_berry_jam_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(MobEffects.NIGHT_VISION, 600, 0, 0.35f), fx(MobEffects.GLOWING, 600, 0, 0.25f));
     public static final ItemEntry GLOW_BERRY_JAM_SANDWICH             = food("glow_berry_jam_sandwich", 8, 0.6f, tips(null, "glow_berry_jam_ingredient"), fx(NOURISHMENT, 1200), fx(SUGAR_RUSH, 900), fx(MobEffects.NIGHT_VISION, 900, 0, 0.50f), fx(MobEffects.GLOWING, 900, 0, 0.35f));
+    public static final ItemEntry GLOW_BERRY_JAM_TART                 = food("glow_berry_jam_tart", 6, 0.9f, tips(null, "glow_berry_jam_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(MobEffects.NIGHT_VISION, 600, 0, 0.35f), fx(MobEffects.GLOWING, 600, 0, 0.25f));
     public static final ItemEntry GLOW_BERRY_JUICE_BOTTLE             = bottle("glow_berry_juice_bottle", 2, 1.2f, fx(MobEffects.NIGHT_VISION, 600, 0, 0.50f), fx(MobEffects.GLOWING, 600, 0, 0.35f));
     public static final ItemEntry GLOW_BERRY_MILKSHAKE_BOTTLE         = bottle("glow_berry_milkshake_bottle", 5, 1.2f, fx(NOURISHMENT, 600), fx(MobEffects.NIGHT_VISION, 600, 0, 0.50f), fx(TUNDRA_STRIDER, 600, 0, 0.35f), fx(MobEffects.GLOWING, 600, 0, 0.25f));
     public static final ItemEntry GLOW_BERRY_MUFFIN                   = food("glow_berry_muffin", 3, 0.8f, tips(null, "glow_berry_ingredient"), fx(MobEffects.NIGHT_VISION, 600, 0, 0.50f), fx(MobEffects.GLOWING, 600, 0, 0.35f));
@@ -755,6 +779,14 @@ class ItemRegistryH extends ItemRegistryBase {
     public static final ItemEntry HONEY_SANDWICH                      = fastFood("honey_sandwich", 6, 0.6f, fx(NOURISHMENT, 600), fx(MobEffects.REGENERATION, 600, 0, 0.50f), fx(SWEET_HEART, 600, 0, 0.35f));
     public static final ItemEntry HOT_CHOCOLATE_BOTTLE                = bottle("hot_chocolate_bottle", 8, 1.1f, fx(NOURISHMENT, 900), fx(SUGAR_RUSH, 900));
     public static final ItemEntry HOT_DARK_CHOCOLATE_BOTTLE           = bottle("hot_dark_chocolate_bottle", 8, 1.1f, fx(NOURISHMENT, 900), fx(STIMULATION, 900));
+    public static final ItemEntry HOT_DOG                             = food("hot_dog", 6, 0.7f, fx(NOURISHMENT, 600), fx(COMBUSTION, 600, 0, 0.50f));
+    public static final ItemEntry HOT_DOG_BACON                       = food("hot_dog_bacon", 7, 0.9f, tips(null, "bacon_ingredient"), fx(NOURISHMENT, 1200), fx(COMBUSTION, 900), fx(RAGING, 900, 0, 0.50f));
+    public static final ItemEntry HOT_DOG_CHEESE                      = food("hot_dog_cheese", 7, 0.8f, tips(null, "cheese_ingredient"), fx(NOURISHMENT, 1200), fx(COMBUSTION, 900), fx(SATIATED_SHIELD, 900, 0, 0.50f));
+    public static final ItemEntry HOT_DOG_CHEESE_BACON                = food("hot_dog_cheese_bacon", 8, 0.9f, tips(null, "cheese_ingredient", "bacon_ingredient"), fx(NOURISHMENT, 1200), fx(COMBUSTION, 900), fx(SATIATED_SHIELD, 900, 0, 0.50f), fx(RAGING, 900, 0, 0.35f));
+    public static final ItemEntry HOT_DOG_CHEESE_ONION                = food("hot_dog_cheese_onion", 8, 0.8f, tips(null, "cheese_ingredient", "onion_ingredient"), fx(NOURISHMENT, 1200), fx(COMBUSTION, 900), fx(SATIATED_SHIELD, 900, 0, 0.50f), fx(REPULSION, 900, 0, 0.35f));
+    public static final ItemEntry HOT_DOG_CHEESE_ONION_BACON          = food("hot_dog_cheese_onion_bacon", 9, 0.8f, tips(null, "cheese_ingredient", "onion_ingredient", "bacon_ingredient"), fx(NOURISHMENT, 1200), fx(COMBUSTION, 900), fx(SATIATED_SHIELD, 900, 0, 0.50f), fx(REPULSION, 900, 0, 0.35f), fx(RAGING, 900, 0, 0.25f));
+    public static final ItemEntry HOT_DOG_ONION                       = food("hot_dog_onion", 7, 0.8f, tips(null, "onion_ingredient"), fx(NOURISHMENT, 1200), fx(COMBUSTION, 900), fx(REPULSION, 900, 0, 0.50f));
+    public static final ItemEntry HOT_DOG_ONION_BACON                 = food("hot_dog_onion_bacon", 8, 0.8f, tips(null, "onion_ingredient", "bacon_ingredient"), fx(NOURISHMENT, 1200), fx(COMBUSTION, 900), fx(REPULSION, 900, 0, 0.50f), fx(RAGING, 900, 0, 0.35f));
     public static final ItemEntry HOT_WHITE_CHOCOLATE_BOTTLE          = bottle("hot_white_chocolate_bottle", 8, 1.0f, fx(NOURISHMENT, 900), fx(SWEETENING, 900));
 }
 
@@ -887,6 +919,7 @@ class ItemRegistryM extends ItemRegistryBase {
     public static final ItemEntry MELON_JAM_CHOCOLATE_DONUT           = food("melon_jam_chocolate_donut", 6, 1.2f, tips(null, "melon_jam_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(MobEffects.REGENERATION, 600, 0, 0.35f));
     public static final ItemEntry MELON_JAM_DONUT                     = food("melon_jam_donut", 5, 0.6f, tips(null, "melon_jam_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(MobEffects.REGENERATION, 600, 0, 0.35f));
     public static final ItemEntry MELON_JAM_SANDWICH                  = fastFood("melon_jam_sandwich", 6, 0.9f, tips(null, "melon_jam_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(MobEffects.REGENERATION, 600, 0, 0.35f));
+    public static final ItemEntry MELON_JAM_TART                      = food("melon_jam_tart", 6, 0.9f, tips(null, "melon_jam_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(MobEffects.REGENERATION, 600, 0, 0.35f));
     public static final ItemEntry MELON_MILKSHAKE_BOTTLE              = bottle("melon_milkshake_bottle", 5, 1.2f, fx(NOURISHMENT, 600), fx(MobEffects.REGENERATION, 600, 0, 0.50f), fx(TUNDRA_STRIDER, 600, 0, 0.35f));
     public static final ItemEntry MELON_TRIFLE_BOTTLE                 = bottle("melon_trifle_bottle", 8, 1.2f, fx(NOURISHMENT, 900), fx(MobEffects.REGENERATION, 900), fx(SUGAR_RUSH, 900, 0, 0.50f), fx(RESTED, 900));
     public static final ItemEntry MERINGUE_BOWL                       = ingredientBowl("meringue_bowl");
@@ -1189,6 +1222,7 @@ class ItemRegistryR extends ItemRegistryBase {
     public static final ItemEntry RICE_PLATE_MUSHROOM                 = bowlFood("rice_plate_mushroom", 8, 0.6f, tips(null, "mushroom_ingredient"), fx(NOURISHMENT, 1200), fx(SATIATION, 900), fx(FORTUNE, 900, 0, 0.50f), fx(MobEffects.NIGHT_VISION, 900, 0, 0.35f), fx(SUSTENANCE, 900, 0, 0.25f));
     public static final ItemEntry RICE_PUDDING_BOWL                   = bowlFoodCr("rice_pudding_bowl", 7, 0.8f, fx(NOURISHMENT, 900), fx(SUSTENANCE, 900));
     public static final ItemEntry RICE_PUDDING_BOWL_HONEY             = bowlFood("rice_pudding_bowl_honey", 8, 0.8f, tips(null, "honey_ingredient"), fx(NOURISHMENT, 900), fx(MobEffects.REGENERATION, 900), fx(SUSTENANCE, 900, 0, 0.50f), fx(SWEET_HEART, 900, 0, 0.35f));
+    public static final ItemEntry RICOTTA                             = plain("ricotta");
     public static final ItemEntry ROLLING_PIN                         = tool("rolling_pin", Tiers.WOOD.getUses());
 }
 
@@ -1307,6 +1341,8 @@ class ItemRegistryT extends ItemRegistryBase {
     public static final ItemEntry TOFFEE_APPLE_SLICE                  = fastFood("toffee_apple_slice", 4, 0.5f, tips(null, "toffee_ingredient"), fx(NOURISHMENT, 600), fx(MobEffects.MOVEMENT_SPEED, 600, 0, 0.50f), fx(ANIMAL_CHARM, 600, 0, 0.35f));
     public static final ItemEntry TOFFEE_BERRIES                      = food("toffee_berries", 7, 0.8f, tips(null, "toffee_ingredient"), fx(NOURISHMENT, 900), fx(MobEffects.MOVEMENT_SPEED, 900), fx(SWEET_HEART, 900, 0, 0.50f));
     public static final ItemEntry TOFFEE_CHIPS                        = plain("toffee_chips");
+    public static final ItemEntry TOFFEE_CHIP_CANNOLI                 = food("toffee_chip_cannoli", 6, 0.8f, tips(null, "ricotta_ingredient", "toffee_chips_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(MobEffects.MOVEMENT_SPEED, 600, 0, 0.35f));
+    public static final ItemEntry TOFFEE_CHIP_CHOCOLATE_CANNOLI       = food("toffee_chip_chocolate_cannoli", 7, 0.9f, tips(null, "ricotta_ingredient", "toffee_chips_ingredient"), fx(NOURISHMENT, 900), fx(SUGAR_RUSH, 900), fx(MobEffects.MOVEMENT_SPEED, 900, 0, 0.50f));
     public static final ItemEntry TOFFEE_CHIP_CHOCOLATE_COOKIE        = food("toffee_chip_chocolate_cookie", 3, 0.7f, tips(null, "toffee_chips_ingredient"), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(MobEffects.MOVEMENT_SPEED, 600, 0, 0.35f));
     public static final ItemEntry TOFFEE_CHIP_CHOCOLATE_MILKSHAKE_BOTTLE = bottle("toffee_chip_chocolate_milkshake_bottle", 6, 1.2f, tips(null, "toffee_chips_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(MobEffects.MOVEMENT_SPEED, 600, 0, 0.35f), fx(TUNDRA_STRIDER, 600, 0, 0.25f));
     public static final ItemEntry TOFFEE_CHIP_COOKIE                  = food("toffee_chip_cookie", 2, 0.6f, tips(null, "toffee_chips_ingredient"), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(MobEffects.MOVEMENT_SPEED, 600, 0, 0.35f));
@@ -1330,6 +1366,7 @@ class ItemRegistryT extends ItemRegistryBase {
     public static final ItemEntry TOMATO_CREAM_SOUP_BOWL_CHEESE       = bowlFood("tomato_cream_soup_bowl_cheese", 9, 0.9f, tips(null, "cheese_ingredient"), fx(NOURISHMENT, 1200), fx(SATIATION, 900), fx(SATIATED_SHIELD, 900, 0, 0.50f), fx(RECOVERING, 900, 0, 0.35f));
     public static final ItemEntry TOMATO_CREAM_SOUP_BOWL_CROUTONS     = bowlFood("tomato_cream_soup_bowl_croutons", 8, 0.8f, tips(null, "croutons_ingredient"), fx(NOURISHMENT, 1200), fx(SATIATION, 900), fx(MINING, 900, 0, 0.50f), fx(RECOVERING, 900, 0, 0.35f));
     public static final ItemEntry TOMATO_CREAM_SOUP_BOWL_SOUR_CREAM   = bowlFood("tomato_cream_soup_bowl_sour_cream", 9, 0.8f, tips(null, "sour_cream_ingredient"), fx(NOURISHMENT, 1200), fx(SATIATION, 900), fx(ASTRINGENT, 900, 0, 0.50f), fx(RECOVERING, 900, 0, 0.35f));
+    public static final ItemEntry TRAIL_MIX                           = fastFood("trail_mix", 3, 0.6f, fx(SUGAR_RUSH, 600, 0, 0.50f), fx(SWEET_HEART, 600, 0, 0.35f), fx(CHARISMA, 600, 0, 0.25f));
     public static final ItemEntry TROPICAL_FISH_SLICE                 = fastFood("tropical_fish_slice", 3, 0.8f);
 }
 
@@ -1378,12 +1415,18 @@ class ItemRegistryW extends ItemRegistryBase {
     static void init() {}
 
     public static final ItemEntry WAFFLE_CONE                         = fastFood("waffle_cone", 2, 1.0f);
+    public static final ItemEntry WHEAT_BRAN                          = plain("wheat_bran");
     public static final ItemEntry WHEAT_DOUGH_SMALL                   = plain("wheat_dough_small");
+    public static final ItemEntry WHEY_BOTTLE                         = bottle("whey_bottle", 4, 0.5f, fx(NOURISHMENT, 600));
+    public static final ItemEntry WHEY_CHEESE_SLICE                   = fastFood("whey_cheese_slice", 2, 0.3f);
+    public static final ItemEntry WHEY_POWDER                         = plain("whey_powder");
     public static final ItemEntry WHITE_CHOCOLATE_APPLE               = food("white_chocolate_apple", 7, 1.1f, tips(null, "white_chocolate_ingredient"), fx(NOURISHMENT, 900), fx(SWEETENING, 900), fx(ANIMAL_CHARM, 900, 0, 0.50f));
     public static final ItemEntry WHITE_CHOCOLATE_APPLE_SLICE         = fastFood("white_chocolate_apple_slice", 5, 0.8f, tips(null, "white_chocolate_ingredient"), fx(NOURISHMENT, 600), fx(SWEETENING, 600, 0, 0.50f), fx(ANIMAL_CHARM, 600, 0, 0.35f));
     public static final ItemEntry WHITE_CHOCOLATE_BERRIES             = food("white_chocolate_berries", 7, 0.9f, tips(null, "white_chocolate_ingredient"), fx(NOURISHMENT, 900), fx(SWEETENING, 900), fx(SWEET_HEART, 900, 0, 0.50f));
     public static final ItemEntry WHITE_CHOCOLATE_BOTTLE              = bottle("white_chocolate_bottle", 7, 0.5f, fx(NOURISHMENT, 900), fx(SWEETENING, 900));
     public static final ItemEntry WHITE_CHOCOLATE_CHIPS               = plain("white_chocolate_chips");
+    public static final ItemEntry WHITE_CHOCOLATE_CHIP_CANNOLI        = food("white_chocolate_chip_cannoli", 6, 1.2f, tips(null, "ricotta_ingredient", "white_chocolate_chips_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(SWEETENING, 600, 0, 0.35f));
+    public static final ItemEntry WHITE_CHOCOLATE_CHIP_CHOCOLATE_CANNOLI = food("white_chocolate_chip_chocolate_cannoli", 7, 1.0f, tips(null, "ricotta_ingredient", "white_chocolate_chips_ingredient"), fx(NOURISHMENT, 900), fx(SUGAR_RUSH, 900), fx(SWEETENING, 900, 0, 0.50f));
     public static final ItemEntry WHITE_CHOCOLATE_CHIP_CHOCOLATE_COOKIE = food("white_chocolate_chip_chocolate_cookie", 3, 0.7f, tips(null, "white_chocolate_chips_ingredient"), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(SWEETENING, 600, 0, 0.35f));
     public static final ItemEntry WHITE_CHOCOLATE_CHIP_CHOCOLATE_MILKSHAKE_BOTTLE = bottle("white_chocolate_chip_chocolate_milkshake_bottle", 6, 1.2f, tips(null, "white_chocolate_chips_ingredient"), fx(NOURISHMENT, 600), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(SWEETENING, 600, 0, 0.35f), fx(TUNDRA_STRIDER, 600, 0, 0.25f));
     public static final ItemEntry WHITE_CHOCOLATE_CHIP_COOKIE         = food("white_chocolate_chip_cookie", 2, 0.8f, tips(null, "white_chocolate_chips_ingredient"), fx(SUGAR_RUSH, 600, 0, 0.50f), fx(SWEETENING, 600, 0, 0.35f));
@@ -1413,4 +1456,8 @@ class ItemRegistryY extends ItemRegistryBase {
     public static final ItemEntry YOGURT_BOWL_CHORUS_FRUIT            = bowlFood("yogurt_bowl_chorus_fruit", 6, 0.5f, tips(null, "chorus_fruit_ingredient"), fx(NOURISHMENT, 600), fx(MobEffects.SLOW_FALLING, 600, 0, 0.50f), fx(MobEffects.JUMP, 600, 0, 0.35f), fx(PRESERVATION, 600));
     public static final ItemEntry YOGURT_BOWL_GLOW_BERRY              = bowlFood("yogurt_bowl_glow_berry", 5, 0.5f, tips(null, "glow_berry_ingredient"), fx(NOURISHMENT, 600), fx(MobEffects.NIGHT_VISION, 600, 0, 0.50f), fx(MobEffects.GLOWING, 600, 0, 0.35f), fx(PRESERVATION, 600));
     public static final ItemEntry YOGURT_BOWL_HONEY                   = bowlFood("yogurt_bowl_honey", 6, 0.5f, tips(null, "honey_ingredient"), fx(NOURISHMENT, 600), fx(MobEffects.REGENERATION, 600, 0, 0.50f), fx(SWEET_HEART, 600, 0, 0.35f), fx(PRESERVATION, 600));
+    public static final ItemEntry YORKSHIRE_PUDDING                   = food("yorkshire_pudding", 4, 0.6f, fx(NOURISHMENT, 600));
+    public static final ItemEntry YORKSHIRE_PUDDING_GRAVY             = food("yorkshire_pudding_gravy", 8, 0.5f, tips(null, "gravy_ingredient"), fx(NOURISHMENT, 1200), fx(STOUT_HEART, 900));
+    public static final ItemEntry YORKSHIRE_PUDDING_SAUSAGE           = food("yorkshire_pudding_sausage", 8, 0.6f, tips(null, "sausage_ingredient"), fx(NOURISHMENT, 1200), fx(COMBUSTION, 900));
+    public static final ItemEntry YORKSHIRE_PUDDING_SAUSAGE_GRAVY     = food("yorkshire_pudding_sausage_gravy", 11, 0.7f, tips(null, "sausage_ingredient", "gravy_ingredient"), fx(NOURISHMENT, 2400), fx(COMBUSTION, 1200), fx(STOUT_HEART, 1200), fx(MobEffects.DAMAGE_BOOST, 1200, 1, 0.50f));
 }

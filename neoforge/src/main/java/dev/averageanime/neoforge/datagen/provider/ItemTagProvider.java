@@ -505,9 +505,34 @@ public class ItemTagProvider extends TagsProvider<Item> {
         t(cTag("jerky")).addOptional(ResourceLocation.parse("createfood:rabbit_jerky")).addOptional(ResourceLocation.parse("createfood:cured_beef")).addOptional(ResourceLocation.parse("createfood:dried_pork")).addOptional(ResourceLocation.parse("brewinandchewin:jerky")).addOptional(ResourceLocation.parse("hearthandharvest:jerky")).addOptional(ResourceLocation.parse("ends_delight:dried_endermite_meat"));
 
         // Frying fat, one 250 mB serving: an oil bottle or a tallow piece, for the hand routes that
-        // fry in it. Recipes that use oil as an ingredient (muffin batter, pita dough) keep
-        // c:vegetable_oil / c:vegetable_oil_bottle.
-        t(cTag("frying_fat")).addOptionalTag(cTag("vegetable_oil_bottle")).addOptional(ResourceLocation.parse("createfood:tallow"));
+        // fry in it. It nests the _compat bottle view so Hearth and Harvest's, Rustic Delight's and
+        // Fried Delights' oil bottles fry too. Recipes that use oil as an ingredient (muffin batter,
+        // pita dough) keep c:vegetable_oil / c:vegetable_oil_bottle.
+        t(cTag("frying_fat")).addOptionalTag(cTag("vegetable_oil_bottle_compat")).addOptional(ResourceLocation.parse("createfood:tallow"));
+
+        // Bottle-or-bucket views of the milk aggregates, for Farmer's Delight overrides whose slot took
+        // c:drinks/milk (a bottle or a bucket). One tag per slot, for the reason given at
+        // stew_potato_ingredients below.
+        t(cTag("any_milk_containers")).addOptionalTag(cTag("any_milk_bottle")).addOptionalTag(cTag("any_milk_bucket"));
+        t(cTag("cooking_milk_containers")).addOptionalTag(cTag("cooking_milk_bottle")).addOptionalTag(cTag("cooking_milk_bucket"));
+
+        // Item counterpart of the c:dough_liquid fluid: a water or whey bucket, for the doughs,
+        // cookies and bars crafted by hand. Both buckets give the empty bucket back. Corn dough and
+        // dumpling wrappers keep the literal water bucket.
+        t(cTag("dough_liquid_bucket")).addOptional(ResourceLocation.parse("minecraft:water_bucket")).addOptionalTag(cTag("whey_bucket"));
+
+        // Item counterpart of the c:liquid_sweetener fluid, for the graham cracker Cooking Pot routes.
+        t(cTag("liquid_sweetener_bottle")).addOptional(ResourceLocation.parse("minecraft:honey_bottle")).addOptionalTag(cTag("molasses_bottle"));
+
+        // Any fruit, or the pomace a juice leaves, for vinegar: scrap vinegar is made from exactly
+        // that. Kept apart from c:fruits, which the pomace cutting recipe reads, so pomace never
+        // makes pomace. Vinegar yields no pomace, so this cannot feed itself.
+        t(cTag("vinegar_fruit")).addOptionalTag(cTag("fruits")).addOptionalTag(cTag("fruit_pomace"));
+
+        // A whole egg or a yolk, where an egg coats or binds by hand. Starts from the literal egg
+        // rather than c:eggs, which also holds egg powder. Never used for the custard and tart-shell
+        // yolk slots, and egg_yolk_from_crafting_alt keeps the literal egg, so no yolk makes a yolk.
+        t(cTag("egg_wash")).addOptional(ResourceLocation.parse("minecraft:egg")).addOptionalTag(cTag("egg_yolk"));
 
         // Raw berries. The singular c:foods/berry also holds Create's chocolate-glazed berries,
         // so recipes read this legacy plural, which the singular nests and which nothing else fills.
@@ -516,6 +541,13 @@ public class ItemTagProvider extends TagsProvider<Item> {
         // Any chip and any sweet crumbs, for trail mix. Bread crumbs are not sweet.
         t(cTag("baking_chips")).addOptionalTag(cTag("chocolate_chips")).addOptionalTag(cTag("dark_chocolate_chips")).addOptionalTag(cTag("white_chocolate_chips")).addOptionalTag(cTag("butterscotch_chips")).addOptionalTag(cTag("caramel_chips")).addOptionalTag(cTag("toffee_chips"));
         t(cTag("sweet_crumbs")).addOptionalTag(cTag("cookie_crumbs")).addOptionalTag(cTag("graham_cracker_crumbs")).addOptionalTag(cTag("chocolate_graham_cracker_crumbs"));
+
+        // Wheat flour or bran, for the coarse flour slots: muffin batter and pumpernickel dough.
+        // Every other flour recipe keeps c:flours/wheat.
+        t(cTag("baking_flour")).addOptionalTag(cTag("flours/wheat")).addOptionalTag(cTag("wheat_bran"));
+        // Milk or whey powder, for the protein and breakfast bars. Chocolate and the pie crust keep
+        // c:milk_powder: whey's tang is wrong for chocolate.
+        t(cTag("dairy_powder")).addOptionalTag(cTag("milk_powder")).addOptionalTag(cTag("whey_powder"));
 
         // Item counterpart of c:any_caramel: the caramel piece or a dulce de leche bottle, for
         // recipes that use caramel. Melting, chips and the bucket recipe keep plain c:caramel.

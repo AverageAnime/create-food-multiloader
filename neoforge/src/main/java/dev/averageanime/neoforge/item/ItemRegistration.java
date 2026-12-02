@@ -7,9 +7,10 @@ import dev.averageanime.config.ConfigValues;
 import dev.averageanime.config.type.ItemEffectOverride;
 import dev.averageanime.item.ItemFactory;
 import dev.averageanime.item.type.EffectFood.DeferredFx;
-import dev.averageanime.neoforge.item.type.EffectFood;
+import dev.averageanime.neoforge.item.type.NeoForgeEffectFood;
 import dev.averageanime.registry.type.EffectEntry;
 import dev.averageanime.util.Tooltips;
+import dev.averageanime.item.type.EffectFood;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -35,9 +36,9 @@ public class ItemRegistration {
         }
 
         @Override
-        public dev.averageanime.item.type.EffectFood createEffectFood(Properties props, Set<String> ids,
+        public EffectFood createEffectFood(Properties props, Set<String> ids,
                 List<DeferredFx> deferred, Tooltips.TooltipSpec tip) {
-            return new EffectFood(props, ids, deferred, tip);
+            return new NeoForgeEffectFood(props, ids, deferred, tip);
         }
 
         @Override

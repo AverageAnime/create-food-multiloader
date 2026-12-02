@@ -14,7 +14,7 @@
             "tag": "c:butter"
         },
         {
-            "item": "minecraft:water_bucket"
+            "tag": "c:dough_liquid_bucket"
         }
     ],
     "result": {

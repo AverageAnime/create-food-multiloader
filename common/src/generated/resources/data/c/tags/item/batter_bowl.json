@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "createfood:batter_bowl",
+      "required": false
+    },
+    {
       "id": "hearthandharvest:batter",
       "required": false
     },

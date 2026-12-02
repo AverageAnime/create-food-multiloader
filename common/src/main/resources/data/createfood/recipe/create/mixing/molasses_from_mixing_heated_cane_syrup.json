@@ -12,6 +12,12 @@
         {
             "amount": 500,
             "id": "createfood:molasses"
+        },
+        {
+            "count": 18,
+            "item": {
+                "id": "minecraft:sugar"
+            }
         }
     ],
     "neoforge:conditions": [

@@ -127,6 +127,7 @@ public final class BlockRegistry {
     public static final BlockEntry SMORES_PIE = BlockEntry.cookedPie("smores_pie", "smores_pie_slice");
     public static final BlockEntry TOFFEE_CHIP_WAFFLE = BlockEntry.waffle("toffee_chip_waffle", "toffee_chip_mini_waffle", tips(null, "toffee_chips_ingredient"));
     public static final BlockEntry WAFFLE = BlockEntry.waffle("waffle", "mini_waffle");
+    public static final BlockEntry WHEY_CHEESE_BLOCK_ENTRY = BlockEntry.cheese("whey_cheese_block", "whey_cheese_slice");
     public static final BlockEntry WHITE_CHOCOLATE_CHIP_WAFFLE = BlockEntry.waffle("white_chocolate_chip_waffle", "white_chocolate_chip_mini_waffle", tips(null, "white_chocolate_chips_ingredient"));
     public static final BlockEntry YELLOW_GELATIN_DESSERT_BLOCK_ENTRY = BlockEntry.gelatin("yellow_gelatin_dessert_block");
 }

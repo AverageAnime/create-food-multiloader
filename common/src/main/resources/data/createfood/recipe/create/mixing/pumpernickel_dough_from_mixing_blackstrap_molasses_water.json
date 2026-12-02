@@ -9,10 +9,10 @@
     {
       "type": "fluid_tag",
       "amount": 1000,
-      "fluid_tag": "c:water"
+      "fluid_tag": "c:dough_liquid"
     },
     {
-      "tag": "c:flours/wheat"
+      "tag": "c:baking_flour"
     },
     {
       "tag": "c:cocoa_powder"

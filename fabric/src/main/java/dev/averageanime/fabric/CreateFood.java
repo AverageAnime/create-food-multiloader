@@ -14,6 +14,7 @@ import dev.averageanime.fabric.config.ConfigEvents;
 import dev.averageanime.createfood.lib.config.RecipeConditions;
 import dev.averageanime.createfood.lib.recipe.RecipeSubjects;
 import dev.averageanime.createfood.lib.recipe.adapted.AdaptedRecipes;
+import dev.averageanime.createfood.lib.registry.FabricDataMaps;
 import dev.averageanime.fabric.config.ConfigRegistration;
 import dev.averageanime.fabric.block.FluidRegistration;
 import dev.averageanime.fabric.item.ItemRegistration;
@@ -64,6 +65,10 @@ public class CreateFood implements ModInitializer {
         // NeoForge reads the same fuel from data/neoforge/data_maps/item/furnace_fuels.json; keep the two in step.
         FuelRegistry.INSTANCE.add(BuiltInRegistries.ITEM.get(
                 ResourceLocation.fromNamespaceAndPath(CreateFoodCommon.MOD_ID, "tallow")), 800);
+        FuelRegistry.INSTANCE.add(BuiltInRegistries.ITEM.get(
+                ResourceLocation.fromNamespaceAndPath(CreateFoodCommon.MOD_ID, "bagasse")), 200);
+        // Fabric reads NeoForge's compostables data map, so the two loaders compost the same items.
+        FabricDataMaps.registerCompostables(CreateFoodCommon.MOD_ID);
         BlockRegistration.init();
         PumpkinPieEvents.register();
         FluidRegistration.init();

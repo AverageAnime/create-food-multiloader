@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:milk_powder",
+      "required": false
+    },
+    {
+      "id": "#c:whey_powder",
+      "required": false
+    }
+  ]
+}

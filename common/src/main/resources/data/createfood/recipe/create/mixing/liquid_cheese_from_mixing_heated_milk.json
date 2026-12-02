@@ -20,6 +20,10 @@
         {
             "amount": 1000,
             "id": "createfood:liquid_cheese"
+        },
+        {
+            "amount": 250,
+            "id": "createfood:whey"
         }
     ],
     "neoforge:conditions": [

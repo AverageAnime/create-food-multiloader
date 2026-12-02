@@ -4,6 +4,18 @@
     {
       "id": "#c:tallow",
       "required": false
+    },
+    {
+      "id": "#ratatouille_fried_delights:oil",
+      "required": false
+    },
+    {
+      "id": "create_bic_bit:frying_oil",
+      "required": false
+    },
+    {
+      "id": "create_bic_bit:flowing_frying_oil",
+      "required": false
     }
   ]
 }

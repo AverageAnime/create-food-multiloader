@@ -30,8 +30,8 @@ Information regarding compatibility with other mods can be found [here](https://
 Information on versions prior to 2.0.0 can be found [here](https://github.com/AverageAnime/create-food/wiki).
 
 ### **Item Preview (3.1.0)**
-![fullprev310](https://github.com/user-attachments/assets/059c1634-573e-4464-b917-8546838fe8f8)
-![bucketprev310](https://github.com/user-attachments/assets/59549195-7f95-4ca2-9241-b9661307a51d)
+![fullprev320](https://github.com/user-attachments/assets/cb1b8044-b7bc-4656-8cf0-adcdd43a521c)
+![bucketprev320](https://github.com/user-attachments/assets/39e319db-fc9d-486b-844d-2feca185945d)
 
 ### **My Other Mods**
 * [Create: Engineers](https://www.curseforge.com/minecraft/mc-mods/create-engineers)

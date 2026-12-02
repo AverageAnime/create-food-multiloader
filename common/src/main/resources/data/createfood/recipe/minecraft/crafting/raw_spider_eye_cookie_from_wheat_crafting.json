@@ -5,7 +5,7 @@
             "item": "minecraft:wheat"
         },
         {
-            "item": "minecraft:water_bucket"
+            "tag": "c:dough_liquid_bucket"
         },
         {
             "item": "minecraft:spider_eye"

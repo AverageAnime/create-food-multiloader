@@ -2,7 +2,7 @@
     "type": "minecraft:crafting_shapeless",
     "ingredients": [
         {
-            "item": "minecraft:water_bucket"
+            "tag": "c:dough_liquid_bucket"
         },
         {
             "item": "minecraft:dried_kelp"
@@ -14,7 +14,7 @@
             "tag": "c:cocoa_powder"
         },
         {
-            "tag": "c:milk_powder"
+            "tag": "c:dairy_powder"
         }
     ],
     "result": {

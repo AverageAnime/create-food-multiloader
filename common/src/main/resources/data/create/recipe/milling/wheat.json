@@ -1,0 +1,49 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:mod_loaded",
+            "modid": "create"
+        },
+        {
+            "type": "createfood:enabled",
+            "id": "wheat_bran"
+        }
+    ],
+    "fabric:load_conditions": [
+        {
+            "condition": "fabric:all_mods_loaded",
+            "values": [
+                "create"
+            ]
+        },
+        {
+            "condition": "createfood:enabled",
+            "id": "wheat_bran"
+        }
+    ],
+    "type": "create:milling",
+    "ingredients": [
+        {
+            "item": "minecraft:wheat"
+        }
+    ],
+    "processing_time": 150,
+    "results": [
+        {
+            "id": "create:wheat_flour"
+        },
+        {
+            "chance": 0.25,
+            "count": 2,
+            "id": "create:wheat_flour"
+        },
+        {
+            "chance": 0.25,
+            "id": "minecraft:wheat_seeds"
+        },
+        {
+            "chance": 0.25,
+            "id": "createfood:wheat_bran"
+        }
+    ]
+}

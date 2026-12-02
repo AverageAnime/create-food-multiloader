@@ -1,3 +1,32 @@
+### ***3.2.0***
+
+---
+
+* Compacting a `cheese_block` from milk now also yields 1000mB of `whey`. Mixing `cream_cheese` and `liquid_cheese` from milk now also yields 250mB of `whey`.
+* Milling `wheat` can now also yield `wheat_bran`.
+* Compacting `sugar_cane` can now also yield `bagasse`.
+* Boiling `cane_syrup` into `molasses` now also yields 18 `sugar`, and `molasses` into `blackstrap_molasses` 8 `sugar`.
+* Apple, berry, chorus fruit and glow berry juices now also yield `fruit_pomace`, and so do Farmer's Respite apple cider and melon juice made in the mixer.
+* Jams can now be made with `fruit_pomace` in place of one fruit: 1 fruit, `fruit_pomace` and 2 `sugar` compact into 1000mB, and the Cooking Pot jam bucket takes 1 fruit and `fruit_pomace` in place of 2 fruit.
+* `cocoa_beans` can now be pressed, or cut with a rolling pin (`c:tools/rolling_pin`), into `cacao_nibs` and `cacao_husk`.
+* New rolling pin cutting recipes: `wheat` into `wheat_bran`, `sugar_cane` into `bagasse`, and fruits (`c:fruits`) into `fruit_pomace`.
+* `cheesecake_filling` can now be made from `ricotta`.
+* `farmersdelight:horse_feed` can now be crafted with 2 `wheat_bran` in place of a hay bale.
+* New ingredient alternatives, accepted wherever the original is:
+  * `whey` in place of water in doughs (`c:dough_liquid`): butter, sugar, chocolate sugar, salt, ube sugar and pumpernickel doughs, Create's and Farmer's Delight's wheat dough, `protein_bar` and `breakfast_bar`.
+    * `whey_bucket` in place of a water bucket (`c:dough_liquid_bucket`).
+  * `wheat_bran` in place of flour (`c:baking_flour`): muffin batter and pumpernickel dough.
+  * `whey_powder` in place of `milk_powder` (`c:dairy_powder`): `protein_bar` and `breakfast_bar`.
+  * `bagasse` in Create's `cardboard_pulp` (`create:pulpifiable`).
+  * `fruit_pomace` in place of fruit in `vinegar` (`c:vinegar_fruit`).
+  * `molasses` in place of honey (`c:liquid_sweetener`): `graham_cracker` and `chocolate_graham_cracker`.
+  * `egg_yolk` in place of an egg (`c:egg_wash`): coating raw chicken patty, fish sticks, mozzarella sticks and onion rings by hand, vegetable meatballs, and Cooking Pot `french_toast_slice`.
+  * Any frying fat (`c:frying_fat`), `tallow` included, in Ratatouille: Fried Delights frying; Fried Delights', Hearth and Harvest's and Rustic Delight's oil bottles in the hand frying recipes.
+  * Buttermilk and skim milk (`c:cooking_milk`) in Farmer's Delight and Delightful Creators stuffed potato and shepherd's pie, and Cultural Delights eggplant parmesan and spicy curry.
+  * Skim milk (`c:any_milk`) in Create's builder's tea, Farmer's Delight hot cocoa, onion soup and pumpkin soup, and Cultural Delights creamed corn and elote.
+
+---
+
 ### ***3.1.0***
 
 ---

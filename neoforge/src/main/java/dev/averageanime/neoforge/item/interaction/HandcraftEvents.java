@@ -1,6 +1,7 @@
 package dev.averageanime.neoforge.item.interaction;
 
 import dev.averageanime.CreateFoodCommon;
+import dev.averageanime.item.interaction.HandcraftInteraction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -18,18 +19,7 @@ public class HandcraftEvents {
         if (event.getLevel().isClientSide()) return;
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
 
-        if (event.getHand() == InteractionHand.OFF_HAND) {
-            if (dev.averageanime.item.interaction.HandcraftInteraction
-                    .consumeRecentTwoHandCraft(player, event.getLevel())) {
-                event.setCanceled(true);
-                event.setCancellationResult(InteractionResult.SUCCESS);
-            }
-            return;
-        }
-
-        boolean crafted = dev.averageanime.item.interaction.HandcraftInteraction
-                .tryHandcraft(player, event.getLevel());
-        if (crafted) {
+        if (HandcraftInteraction.tryUse(player, event.getLevel(), event.getHand())) {
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);
         }
@@ -41,8 +31,7 @@ public class HandcraftEvents {
         if (event.getLevel().isClientSide()) return;
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
 
-        if (dev.averageanime.item.interaction.HandcraftInteraction
-                .consumeRecentTwoHandCraft(player, event.getLevel())) {
+        if (HandcraftInteraction.consumeRecentTwoHandCraft(player, event.getLevel())) {
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);
         }

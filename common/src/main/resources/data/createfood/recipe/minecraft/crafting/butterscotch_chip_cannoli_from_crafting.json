@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "c:cannoli"
+    },
+    {
+      "tag": "c:butterscotch_chips"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createfood:butterscotch_chip_cannoli"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "createfood:enabled",
+      "id": "butterscotch_chip_cannoli"
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "createfood:enabled",
+      "id": "butterscotch_chip_cannoli"
+    }
+  ]
+}

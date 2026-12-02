@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:bucket"
+    },
+    {
+      "tag": "c:whey_bottle"
+    },
+    {
+      "tag": "c:whey_bottle"
+    },
+    {
+      "tag": "c:whey_bottle"
+    },
+    {
+      "tag": "c:whey_bottle"
+    }
+  ],
+  "result": {
+    "id": "createfood:whey_bucket"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "createfood:enabled",
+      "id": "whey_bucket"
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "createfood:enabled",
+      "id": "whey_bucket"
+    }
+  ]
+}

@@ -21,6 +21,10 @@
             "item": {
                 "id": "createfood:cheese_block"
             }
+        },
+        {
+            "amount": 1000,
+            "id": "createfood:whey"
         }
     ],
     "neoforge:conditions": [

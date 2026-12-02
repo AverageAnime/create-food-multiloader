@@ -1,3 +1,17 @@
+### *** 3.2.0 ***
+![newprev320](https://github.com/user-attachments/assets/fd7dd462-dd7e-46b3-9c87-107e2103db15)
+
+#### Changes:
+* Various recipe chains have been updated. See the full list of changes [here](https://github.com/AverageAnime/create-food-multiloader/wiki/Recipe-Changelog).
+
+#### Fixes:
+* Fix right-click interactions converting non-food blocks from other mods. [(#65)](https://github.com/AverageAnime/create-food-multiloader/issues/65)
+  * New block tag `createfood:display_interaction_blocks` to directly opt other mods' blocks into display interactions.
+* Fix cooking pot salt recipe issue with Create Slice & Dice by adding load condition. [(#68)](https://github.com/AverageAnime/create-food-multiloader/issues/68)
+* Fix bowls and bottles not being consumed when placed against Create's hand crank or valve handle on NeoForge. [(#69)](https://github.com/AverageAnime/create-food-multiloader/issues/69)
+* Fix compostable items not being compostable on Fabric.
+* Fix cutting a `boiled_egg` always giving two `eggshell`; the second is now a 25% chance.
+
 ### *** 3.1.0 ***
 ![newprev310](https://github.com/user-attachments/assets/b6343c59-4e9f-4a6c-9bc3-837bb160cfbf)
 

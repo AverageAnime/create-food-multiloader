@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "c:bun"
+    },
+    {
+      "tag": "c:bun"
+    },
+    {
+      "tag": "c:bun"
+    },
+    {
+      "tag": "c:sausages"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "createfood:hot_dog"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "createfood:enabled",
+      "id": "hot_dog"
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "createfood:enabled",
+      "id": "hot_dog"
+    }
+  ]
+}

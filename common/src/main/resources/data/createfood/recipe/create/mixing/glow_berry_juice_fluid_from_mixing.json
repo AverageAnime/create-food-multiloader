@@ -17,6 +17,11 @@
         {
             "amount": 250,
             "id": "createfood:glow_berry_juice"
+        },
+        {
+            "item": {
+                "id": "createfood:fruit_pomace"
+            }
         }
     ],
     "neoforge:conditions": [

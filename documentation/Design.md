@@ -2,7 +2,7 @@
 
 Items should integrate with the existing systems with the goal of coherence within established patterns, while maintaining the flexibility that makes items feel distinct and purposeful.
 
-> **Toolkit note:** The Create: Food Toolkit (`.jsx`) generates registration code (`ItemRegistry`, `BlockRegistry`, `FluidRegistry`), lang entries, and recipe JSONs. All JSON asset files (item tags, item models, fluidBlock block models, blockstates, loot tables, fluidBlock tags) are now generated automatically by datagen on the next run — you do not need to create or manage these files manually. You only need to provide the texture PNGs.
+> **Toolkit note:** The Create: Food Toolkit (`.jsx`) generates registration code (`ItemRegistry`, `BlockRegistry`, `FluidRegistry`), lang entries, and recipe JSONs. Datagen produces item tags, item models, blockstates, loot tables, fluid tags and fluid block models on the next run. Two things it does not: texture PNGs, and the block models of food blocks and display blocks (cakes, pies, pizzas and their slices, `*_plate_block_*`), which are hand-authored under `common/src/main/resources/assets/createfood/models/block/`, usually parented on a shared base such as `cream_cake_base`.
 
 ---
 
@@ -145,45 +145,56 @@ which is not a balance decision, it is a loss of information.
 
 > **Toolkit:** Set in the Registration section. Item Type, Stack Size, Converts To, and Remainder are all configurable fields. The toolkit outputs the correct helper call for `ItemRegistry.java` automatically based on these settings.
 
-### Helper Methods (ItemRegistry.java)
+### Helper Methods (ItemEntry.java)
 
-The new registration system uses concise helper methods. The toolkit generates these directly — you add one line per item:
+The helpers are `public static` factories on `registry/type/ItemEntry`, statically imported into the
+item table. Every field is an `ItemEntry`. The table itself is split into `ItemRegistryA` … `ItemRegistryY`
+(plus `ItemRegistryRemainders`) because one class's `<clinit>` cannot hold it under the JVM's 64 KB method
+cap; a new entry goes in the part named by its constant's first letter. The toolkit generates these lines
+directly — you add one line per item:
 
 ```java
 // Non-food
 plain("my_ingredient")
-plain("my_ingredient", "tooltip.compat.mymod", "beef_ingredient")
-plainCr("my_item", () -> Items.BOWL)
-ingredientBottle("my_bottle")   // DrinkableItem, stack 16, glass bottle remainder
-ingredientBowl("my_bowl")       // Item, stack 16, bowl remainder
+plain("my_ingredient", tips("mymod", "beef_ingredient"))
+plainCr("my_item", "minecraft:bowl")    // remainder is an item id string
+ingredientBottle("my_bottle")           // EffectDrink, no food, stack 16, glass bottle remainder
+ingredientBowl("my_bowl")               // Item, stack 16, bowl remainder
 pipingBag("my_bag")
+pipingBag("my_bag", tips(null, "berry_ingredient"))
+tool("my_tool", durability)             // only the rolling pin uses this
 
-// Food — trailing args accept tips(...) and fx(...) in any order
+// Food — an optional tips(...) comes first, then any number of fx(...)
 food("my_item", nut, sat)
 fastFood("my_item", nut, sat)
-bottle("my_bottle", nut, sat)           // DrinkableItem, stack 16, glass bottle
-bowlFood("my_bowl", nut, sat)           // stack 16, no remainder
-bowlFoodCr("my_bowl", nut, sat)         // stack 16, bowl craftRemainder
-stickFood("my_item", nut, sat, crStick) // always fast, stick return
-stickFoodCr("my_item", nut, sat, crStick) // always fast, stick craftRemainder
+bottle("my_bottle", nut, sat)           // EffectDrink, stack 16, glass bottle
+bowlFood("my_bowl", nut, sat)           // stack 16, eaten into a bowl, no craft remainder
+bowlFoodCr("my_bowl", nut, sat)         // stack 16, eaten into a bowl, bowl craftRemainder
+stickFood("my_item", nut, sat)          // always fast, eaten into a stick
+stickFoodCr("my_item", nut, sat)        // always fast, eaten into a stick, stick craftRemainder
 
 // Trailing arg examples
 tips(null, "beef_ingredient", "lettuce_ingredient")
-tips("tooltip.compat.mymod", "beef_ingredient")
-fx(EffectCategories.NOURISHMENT, 1200)
-fx(MobEffects.WATER_BREATHING, 600, 1)       // amplifier 1
-fx(EffectCategories.NOURISHMENT, 1200, 0, 0.5f)    // 50% chance
+tips("peanut_butter", "peanut_butter_ingredient")   // compat key without its tooltip.compat. prefix
+fx(NOURISHMENT, 1200)                               // an EffectCategories chain
+fx(MobEffects.WATER_BREATHING, 600, 1)              // a vanilla effect holder, amplifier 1
+fx(NOURISHMENT, 1200, 0, 0.5f)                      // 50% chance
 ```
+
+`tips(compat, keys...)` takes **short** keys and adds the prefixes itself: the compat key becomes
+`tooltip.compat.<compat>`, each ingredient key `tooltip.createfood.<key>`. Passing the full key doubles the
+prefix. Every `fx` shape exists for both an `EffectChain` and a `Holder<MobEffect>`.
 
 ### Bowl foods
 
-- `bowlFood()` — stacks to **16**, no remainder
-- `bowlFoodCr()` — stacks to **16**, returns `Items.BOWL` via `craftRemainder`
+- `bowlFood()` — stacks to **16**, eaten into a bowl, no craft remainder
+- `bowlFoodCr()` — stacks to **16**, eaten into a bowl, and returns `Items.BOWL` via `craftRemainder`
 
-### DrinkableItem (bottles)
+### EffectDrink (bottles)
 
 - Stacks to **16**
-- Returns `Items.GLASS_BOTTLE` via both `usingConvertsTo` and `craftRemainder`
+- `bottle()` returns `Items.GLASS_BOTTLE` via both `usingConvertsTo` and `craftRemainder`;
+  `ingredientBottle()` has no food and so only the `craftRemainder`
 
 ### Plain Item
 
@@ -198,19 +209,27 @@ fx(EffectCategories.NOURISHMENT, 1200, 0, 0.5f)    // 50% chance
 | Bowl (no return) | `bowlFood()` | 16 | — |
 | Bowl (with return) | `bowlFoodCr()` | 16 | Bowl |
 | Sandwich / bun / wrap | `food()` | 64 | — |
+| On a stick | `stickFood()` / `stickFoodCr()` | 64 | Stick |
 | Piping bag | `pipingBag()` | 2 | Piping Bag |
 
 ### Block-Form Foods
 
-> **Toolkit:** Select "block" registration type and choose the Block Type. The toolkit generates the `BlockRegistry.java` and `ItemRegistry.java` registration lines, lang entries, and cutting/combine-back recipes. Blockstates, fluidBlock block models, and loot tables are covered by datagen.
+> **Toolkit:** Select "block" registration type and choose the Block Type. The toolkit generates the `BlockRegistry.java` and `ItemRegistry.java` registration lines, lang entries, and cutting/combine-back recipes. Blockstates and loot tables are covered by datagen; the block models themselves are hand-authored (see the note at the top).
 
-| Method | Block type | Slices | Used for |
+Factories on `registry/type/BlockEntry`, called from `BlockRegistry` as `BlockEntry.cake(...)` and so on.
+`BlockFactory` maps each category to its block class.
+
+| Factory | Block type | Slices | Used for |
 |--------|-----------|--------|---------|
-| `registerCake` | `CakeFoodBlock` | 7 | Cream cakes, cheesecakes |
-| `registerCookedPie` | `PieBlock` | 4 | Fruit pies, cheesecakes |
-| `registerRawPie` | `RawPieBlock` | — | Uncooked pies |
-| `registerCookedPizza` | `PizzaBlock` | 4 | Cooked pizzas, waffles |
-| `registerRawPizza` | `RawPizzaBlock` | — | Raw pizzas |
+| `cake(id, sliceId)` | `CakeFoodBlock` | 7 | Cream cakes, cheesecakes |
+| `cookedPie(id, sliceId)` | `PieBlock` | 4 | Fruit pies, cheesecakes |
+| `rawPie(id)` | `RawPieBlock` | — | Uncooked pies |
+| `cookedPizza(id, sliceId)` | `PizzaBlock` | 4 | Cooked pizzas |
+| `waffle(id, sliceId)` | `PizzaBlock` (cooked pizza category) | 4 | Waffles |
+| `rawPizza(id)` | `RawPizzaBlock` | — | Raw pizzas |
+
+Each optionally takes a trailing `tips(...)`. The remaining factories — `cakeBase`, `gelatin`, `cheese` and
+`gyroMeat` — back one-off blocks with hand-authored Blockbench models.
 
 ### Fluid Amounts
 
@@ -243,16 +262,20 @@ filled at one rate and drained at another.
 
 ### Registering a New Fluid
 
-> **Toolkit:** Select "fluidBlock" registration type. Flow slope/decrease, bottle item, and bottle food properties are all configurable. The toolkit generates the `FluidRegistry.java` registration line, lang entries, and optionally the bottle item registration in `ItemRegistry.java`. Blockstates, block models, and fluidBlock tags are all covered by datagen.
+> **Toolkit:** Select the `fluidEntry` registration type. Flow slope/decrease, bottle item, and bottle food properties are all configurable. The toolkit generates the `FluidRegistry.java` registration line, lang entries, and optionally the bottle item registration in `ItemRegistry.java`. Blockstates, fluid block models, and fluid tags are all covered by datagen.
+
+Fluids are declared in `FluidRegistry` with the library's `FluidEntry.fluid(...)` factory:
+`fluid(id)` for the default, `fluid(id, slope, level)` to set the flow. Two further overloads,
+`fluid(id, fogStart, fogEnd)` and `fluid(id, slope, level, fogStart, fogEnd)`, set the submerged fog.
 
 **Flow presets:**
 
 | Pattern | Call | Used for |
 |---------|------|---------|
-| Default (thick, barely flows) | `.build()` | Frostings, ice creams, stews, pie fillings |
-| Thick (slow flow) | `.flow(1, 4)` | Custards, meringue |
-| Medium | `.flow(2, 4)` | Jams, milkshakes, taco sauce |
-| Thin (runny) | `.flow(3, 2)` | Juices |
+| Default (thick, barely flows) | `fluid(id)` | Frostings, ice creams, stews, pie fillings |
+| Thick (slow flow) | `fluid(id, 1, 4)` | Custards, meringue |
+| Medium | `fluid(id, 2, 4)` | Jams, milkshakes, batters, taco sauce |
+| Thin (runny) | `fluid(id, 3, 2)` | Juices, sugar cane juice |
 
 ---
 
@@ -369,9 +392,11 @@ across the mod.
 
 ### Base effect
 
-**Nourishment**, on every family that declares one. Comfort no longer exists —
-Farmer's Delight folded it into Nourishment 1:1 — so sweet and savoury are told
-apart by duration and by their ingredient effects, not by a second base effect.
+**Nourishment**, on every family that declares one. Comfort is no longer used —
+Farmer's Delight folded it into Nourishment 1:1, and the `COMFORT` category
+survives in `EffectCategories` only as an alias for `farmersdelight:nourishment`
+that no item references — so sweet and savoury are told apart by duration and by
+their ingredient effects, not by a second base effect.
 Components and garnishes (bacon bits, sliced veg, chips, crusts) get none.
 
 Bowls and plates additionally carry **Satiation** from T3.
@@ -460,11 +485,13 @@ The rest map to compat categories — `raging` for bacon, `pacify` for onion,
 
 ### Vanilla fallbacks
 
-26 categories carry a final `.or("minecraft", ...)` candidate, so a category
-resolves to a sane vanilla effect when the mod providing it is absent. This is
-deliberately narrow — the ingredient categories plus `nourishment` — and not a
-blanket remap of all 67. Without it only 7% of effect time reached a player
-with no compat mods; with it, 97%.
+35 of the 67 categories carry a final `.or("minecraft", ...)` candidate, so a
+category resolves to a sane vanilla effect when the mod providing it is absent.
+This is deliberately narrow — the ingredient categories, `nourishment` and the
+dishes' signature effects such as `feast` — and not a blanket remap of all 67.
+When 26 categories had a fallback, it raised the share of effect time reaching a
+player with no compat mods from 7% to 97%; that was not re-measured when the
+count grew.
 
 `nourishment` falls back to `minecraft:saturation`, which is *instantaneous*
 (it calls `FoodData.eat` once), so the long durations at its call sites cannot
@@ -480,7 +507,7 @@ apply it twice.
 
 ## 5. Fast Property
 
-> **Toolkit:** "Has fast property" toggle in the Properties section. Maps to `fastFood()` or `consumableFast()` helper.
+> **Toolkit:** "Has fast property" toggle in the Properties section. Maps to the `fastFood()` helper; `stickFood()` items are always fast.
 
 ### Use `.fast()` on
 
@@ -496,7 +523,7 @@ Burgers, sandwiches, wraps, complex assembled meals, plated items, bowl items, h
 
 ## 6. Flavor Variants
 
-> **Toolkit:** Use the Variations section. Each variant gets its own ID (via ID pattern), display name, nutrition, saturation, and effects. The toolkit generates all registration, lang, fluidBlock block model, loot table, and recipe files for all variants at once.
+> **Toolkit:** Use the Variations section. Each variant gets its own ID (via ID pattern), display name, nutrition, saturation, and effects. The toolkit generates the registration lines, lang entries and recipe files for all variants at once; datagen covers their tags, item models, blockstates and loot tables.
 
 ### Cosmetic Variants
 
@@ -515,7 +542,7 @@ Distinct nutritional profiles or thematic effects. Used when:
 
 ## 7. Recipe Type Usage
 
-> **Toolkit:** All recipe types are available in the Recipes tab. Inputs support tag c:, item, and fluidBlock|mB (Create only). The toolkit generates correct recipe JSON for each type.
+> **Toolkit:** All recipe types are available in the Recipes tab. Inputs support tag c:, item, and `fluidEntry|mB` (a fluid amount; Create only). The toolkit generates correct recipe JSON for each type.
 
 ### Vanilla — Crafting, Shaped
 
@@ -571,13 +598,13 @@ Grinding to powder. Cacao, dried ingredients, crackers, cookies.
 
 ### Create — Filling
 
-Loading fluidBlock into container. Custard/juice bottles, piping bags, buckets.
+Loading fluid into a container. Custard/juice bottles, piping bags, buckets.
 
-> Bottle filling/emptying recipes are auto-generated by the toolkit when creating a fluidBlock with a bottle item.
+> Bottle filling/emptying recipes are auto-generated by the toolkit when creating a fluid with a bottle item.
 
 ### Create — Emptying
 
-Extracting fluidBlock from container.
+Extracting fluid from a container.
 
 ### Alternate recipes (`_alt`)
 
@@ -599,7 +626,7 @@ extra inputs are that ingredient's own recipe inputs. If they are, the alt is a 
 
 ## 8. Tags & Naming Conventions
 
-> **Toolkit:** All JSON asset files are now auto-generated by datagen — item tags (`ItemTagProvider`), item models (`ItemModelProvider`), fluidBlock block models + blockstates (`BlockModelProvider`, `BlockStateProvider`), loot tables (`LootTableProvider`), and fluidBlock tags (`FluidTagProvider`). No hand-written JSON files are needed. The toolkit only generates Java registration lines and lang entries. Texture PNGs must still be provided manually.
+> **Toolkit:** Datagen (`neoforge/.../datagen/provider/`, output in `common/src/generated/resources`) writes item tags (`ItemTagProvider`), item models (`ItemModelProvider`), blockstates (`BlockStateProvider`), fluid block models (`BlockModelProvider`), loot tables (vanilla `LootTableProvider` running the mod's `BlockLootSubProvider`), fluid tags (`FluidTagProvider`), and the shaped twin of every two-ingredient shapeless `*_from_crafting` recipe (`RecipeGenerator`). The toolkit generates Java registration lines, lang entries and recipe JSONs. Texture PNGs and food/display block models must still be provided by hand.
 
 ### ID Naming
 
@@ -607,19 +634,20 @@ ID in `snake_case`: base → primary flavour → additional toppings → contain
 
 ### Compat Mods
 
-| Compat key | Mod |
-|-----------|-----|
-| `tooltip.compat.peanut_butter` | Expanded Delight |
-| `tooltip.compat.cinnamon` | Expanded Delight |
-| `tooltip.compat.coffee` | Farmer's Respite |
-| `tooltip.compat.corn` | Cultural Delights |
-| `tooltip.compat.eggplant` | Cultural Delights |
-| `tooltip.compat.dragon_meat` | End's Delight |
-| `tooltip.compat.endermite_meat` | End's Delight |
-| `tooltip.compat.strider_meat` | My Nether's Delight |
-| `tooltip.compat.raw_flesh_cookie` | Fright's Delight |
-| `tooltip.compat.ube` | Ube's Delight |
-| `tooltip.compat.raw_ginger_cookie` | Ube's Delight |
+Each key is `tooltip.compat.<key>` in `en_us.json`, and names the first mod that supports it.
+
+| Mod | Compat keys |
+|-----|-------------|
+| Cultural Delights | `corn`, `eggplant`, `popcorn` |
+| End's Delight | `chorus_flower`, `dragon_meat`, `endermite_meat` |
+| Expanded Delight | `cinnamon`, `peanut_butter`, `raw_snickerdoodle`, `raw_sugar_cookie` |
+| Farmer's Respite | `coffee`, `raw_green_tea_cookie` |
+| Fright's Delight | `cobweb`, `flesh`, `ghast_tear`, `raw_flesh_cookie`, `raw_soul_berry_cookie`, `raw_spider_eye_cookie`, `slime_apple`, `soul_berry`, `spider_eye`, `wither_berry` |
+| Hearth & Harvest | `carrot`, `chicken_pot`, `grape`, `raspberry` |
+| My Nether's Delight | `strider_meat` |
+| Rustic Delight | `cherry_blossom`, `raw_syrup_cookie`, `syrup` |
+| Ube's Delight | `raw_ginger_cookie`, `ube` |
+| Veggies Delight | `sweet_potato` |
 
 ### Recipe Shadowing Across Mods
 
@@ -636,11 +664,12 @@ make an item obtainable while its recipe is still shadowed.
 
 When a chain does die, the goal decides the tool: **every mod we claim compat with should follow Create:
 Food's design**, so override their recipe onto our chain rather than yielding to it, narrowing our own
-tags, or deleting our own recipes. Worked examples:
+tags, or deleting our own recipes. Worked examples (both are drafted under the gitignored
+`documentation/recipes/` and are **not** currently shipped in `common/src/main/resources/data/`):
 
-- `data/ratatouille/recipe/mixing/nibs_to_liquor.json` — widened to `c:cacao_nibs` so either mod's nibs
+- `ratatouille/recipe/mixing/nibs_to_liquor.json` — widened to `c:cacao_nibs` so either mod's nibs
   feed Ratatouille's cocoa chain, which our cacao nib recipes had severed at its first step.
-- `data/ends_delight/recipe/food/chorus_fruit_grain.json` — moved downstream onto our chorus fruit slice.
+- `ends_delight/recipe/food/chorus_fruit_grain.json` — moved downstream onto our chorus fruit slice.
 
 Narrowing one of our tags is the fallback, and only where a compat mod's **raw** ingredient sits in a tag
 we consume on a machine that mod also uses for it — `c:bell_pepper` drops the whole-pepper crop tags for
@@ -798,8 +827,8 @@ and reads as untouched to the next person who opens the file.
 
 The rewritten body is simply **our recipe for that item** — machine included, where we have one.
 `data/farmersdelight/recipe/apple_pie.json` holds `c:raw_apple_pie` baked, not its original crust +
-apples + sugar; `data/hearthandharvest/recipe/blueberry_muffin.json` holds muffin batter compacted,
-not a generic batter bowl. Being byte-identical to a `data/createfood/recipe/**` file is the
+apples + sugar; the drafted `hearthandharvest/recipe/blueberry_muffin.json` (in the gitignored
+`documentation/recipes/`, not yet shipped) holds muffin batter compacted, not a generic batter bowl. Being byte-identical to a `data/createfood/recipe/**` file is the
 expected outcome, not a duplicate to avoid. Two mechanical consequences:
 
 - **Match the result key to the type you copied.** Create recipe types take `results` as a list of
@@ -811,10 +840,6 @@ expected outcome, not a duplicate to avoid. Two mechanical consequences:
   obtainable.
 
 ### The two halves of compat
-
-Everything above is about overrides, and an override is only half the work. Three separate attempts
-at this pass went wrong by reading the override tree as the whole compat surface, so the split is
-written down here.
 
 | half | lives at | job |
 |---|---|---|
@@ -858,8 +883,8 @@ silently, so an override could look finished with half its inputs untouched.
 
 - **Single-item tags:** Auto-generated by datagen — no hand-written files needed
 - **Fluid tags:** Auto-generated by datagen for still + flowing variants
-- **Collection tags:** `c:cheeses`, `c:mushrooms`, `c:fruits`, `c:vegetables` — hand-maintained
-- **`_ingredient` suffix:** aggregate slot tags used in recipes — hand-maintained
+- **Collection tags:** `c:cheeses`, `c:mushrooms`, `c:fruits`, `c:vegetables` — declared by hand in `ItemTagProvider` (datagen writes the JSON)
+- **`_ingredient` suffix:** aggregate slot tags used in recipes — declared by hand in `ItemTagProvider`
 - **`_compat` suffix:** the narrow, same-item view of a tag whose wide form exists for recipes.
   `c:X` may hold things that merely stand in for each other — `c:vegetable_oil` holds oil bottles
   *and* oil buckets, because recipes want either. Almost Unified cannot be pointed at a tag like
@@ -884,26 +909,54 @@ hand routes.
 Buttermilk is acidic, so it never joins a drink or a whole-milk recipe. Cream separation must stay
 on `c:milk`: on a wider tag it would satisfy itself from its own skim output.
 
+### Byproducts
+
+A step that really throws part of its input away gives it back as a byproduct: skim milk, buttermilk,
+whey, bran, bagasse, fruit pomace, cacao husk, eggshell.
+
+- **Every byproduct has a consumer**, even if the only one is a composter or a furnace.
+- **Both halves stay obtainable without Create.** Create gives both outputs at once. Without it, each
+  half has its own route and the other half is lost, as `heavy_cream_bottle_from_cooking` and
+  `skim_milk_bottle_from_cooking` split milk. For a crushing step, the rolling pin on the cutting board
+  is the hand route.
+- **A recipe never accepts its own byproduct.** Whey is in no milk tag, so cheese can't consume it.
+- **Size the amount to the step instead of copying a sibling's.** Whey is 1000 mB per cheese block, not
+  skim's 750: the curd keeps little of the milk and vinegar.
+- **Never make a byproduct fluid the sole input of a mixing recipe.** It would fire the moment the
+  fluid reached a basin under a mixer. Give the recipe a second ingredient (ricotta has salt, whey
+  cheese has cream), or press it instead, as butter is.
+- **Widen a slot with an aggregate tag** rather than duplicating dishes: `c:cooking_milk`,
+  `c:baking_flour` (flour + bran), `c:dough_liquid` (water + whey), `c:dairy_powder` (milk + whey
+  powder).
+
 ### Tooltip Keys
 
-`tooltip.createfood.<key>_ingredient` in en_us.json as `" + Display Name"`. Use `tips(compat, "key1", "key2")` in `ItemRegistry.java`. Compat key (first argument) renders blue above ingredient list.
+`tooltip.createfood.<key>_ingredient` in en_us.json as `" + Display Name"`. Use `tips(compat, "key1_ingredient", "key2_ingredient")` in the item table, with short keys: the compat key without `tooltip.compat.`, the ingredient keys without `tooltip.createfood.`. The compat key (first argument, `null` for none) renders blue above the ingredient list.
 
 ### Display Block Registration
 
-> **Toolkit:** The Display Block section in the Item tab auto-detects whether the ID matches an existing pattern. If it matches (pizza, slice, pie, sandwich, burger, etc.), no new code is needed. If it doesn't match, configure the display type(s) and the toolkit generates the `registerConfig`/`registerMultiConfig` call.
+> **Toolkit:** The Display Block section in the Item tab auto-detects whether the ID matches an existing pattern. If it matches (pizza, slice, pie, sandwich, burger, etc.), no new code is needed. If it doesn't match, configure the display type(s) and the toolkit generates the `register.add("<pattern>", DisplayEntry.of(...)...)` line for `DisplayRegistry`.
 
-Items excluded from display blocks: `apple_slice`, `fish_sticks`, `mozzarella_sticks`, `cookie_crumbs`, `chorus_fruit_slice`, `caramel_apple_slice`, `waffle_cone`, `meat_pie_filling`, `dumpling_wrappers`, `pumpkin_pie_block`, `graham_cracker_chocolate_marshmallow`, `graham_cracker_chocolate`, `chocolate_graham_cracker_chocolate_ice_cream`.
+Items excluded from display blocks (`DisplayRegistry.EXCLUDED_ITEMS`): `apple_slice`, `fish_sticks`, `mozzarella_sticks`, `cookie_crumbs`, `chorus_fruit_slice`, `waffle_cone`, `meat_pie_filling`, `dumpling_wrappers`, `pumpkin_pie_block`, `pumpkin_pie_slice`, `graham_cracker_chocolate_marshmallow`, `graham_cracker_chocolate`, `chocolate_graham_cracker_chocolate_ice_cream`.
 
 ### Recipe Conditions
 
 > **Toolkit:** This condition is included automatically in all generated recipe files.
 
 ```json
-"neoforge:conditions": [{"type": "createfood:enabled", "id": "item_id"}]
+"neoforge:conditions": [{"type": "createfood:enabled", "id": "item_id"}],
+"fabric:load_conditions": [{"condition": "createfood:enabled", "id": "item_id"}]
 ```
 
-### AU
+Recipes that need another mod carry its `neoforge:mod_loaded` / `fabric:all_mods_loaded` entry beside it.
+A bare `id` resolves in the `createfood` namespace, so a foreign item written without its namespace
+silently disables its own recipe; `gradlew :common:verifyRecipeConditions` asserts every id resolves to
+something this mod declares.
 
+### Almost Unified
+
+The published unification config lives in [`documentation/wiki/AlmostUnifiedConfig.md`](wiki/AlmostUnifiedConfig.md);
+the sections below explain the shape of its `tags` and `ignored_tags` lists.
 
 ---
 

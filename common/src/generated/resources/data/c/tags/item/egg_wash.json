@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "minecraft:egg",
+      "required": false
+    },
+    {
+      "id": "#c:egg_yolk",
+      "required": false
+    }
+  ]
+}

@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "createfood:hot_dog",
+      "required": false
+    },
+    {
       "id": "ratatouille_fried_delights:hot_dog",
       "required": false
     }

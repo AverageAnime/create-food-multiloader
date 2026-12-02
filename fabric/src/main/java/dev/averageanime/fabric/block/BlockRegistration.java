@@ -7,8 +7,8 @@ import dev.averageanime.block.BlockFactory;
 import dev.averageanime.block.type.cake.CakeFoodBlock;
 import dev.averageanime.block.type.storage.ClothSackBlock;
 import dev.averageanime.block.type.storage.RationBoxBlock;
-import dev.averageanime.fabric.item.storage.ClothSackItem;
-import dev.averageanime.fabric.item.storage.RationBoxItem;
+import dev.averageanime.fabric.item.storage.FabricClothSackItem;
+import dev.averageanime.fabric.item.storage.FabricRationBoxItem;
 import dev.averageanime.util.Tooltips;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -48,12 +48,12 @@ public class BlockRegistration {
         RATION_BOX = registerBlockWithCustomItem("ration_box",
                 () -> new RationBoxBlock(BlockBehaviour.Properties.of()
                         .strength(1.5f, 6.0f).sound(SoundType.WOOD).noOcclusion()),
-                block -> new RationBoxItem(block, new net.minecraft.world.item.Item.Properties()));
+                block -> new FabricRationBoxItem(block, new net.minecraft.world.item.Item.Properties()));
 
         CLOTH_SACK = registerBlockWithCustomItem("cloth_sack",
                 () -> new ClothSackBlock(BlockBehaviour.Properties.of()
                         .strength(1.0f, 2.0f).sound(SoundType.WOOL).noOcclusion()),
-                block -> new ClothSackItem(block, new net.minecraft.world.item.Item.Properties()));
+                block -> new FabricClothSackItem(block, new net.minecraft.world.item.Item.Properties()));
 
         // Config blocks first: registerCandleCakes walks the accumulated cake list.
         registerConfigBlocks();

@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "createfood:enabled",
+      "id": "cannoli"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "fabric:load_conditions": [
+    {
+      "condition": "createfood:enabled",
+      "id": "cannoli"
+    }
+  ],
+  "key": {
+    "1": {
+      "tag": "c:ricotta"
+    },
+    "2": {
+      "tag": "c:cannoli_shell"
+    }
+  },
+  "pattern": [
+    "1",
+    "2"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createfood:cannoli"
+  }
+}

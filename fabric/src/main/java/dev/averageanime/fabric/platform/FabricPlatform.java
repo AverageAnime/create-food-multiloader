@@ -1,9 +1,12 @@
 package dev.averageanime.fabric.platform;
 
 import dev.averageanime.block.type.blockentity.ClothSackBlockEntity;
+import dev.averageanime.block.type.blockentity.LargeBowlBlockEntity;
 import dev.averageanime.createfood.lib.block.GenericDisplayBlockEntity;
 import dev.averageanime.block.type.blockentity.RationBoxBlockEntity;
 import dev.averageanime.fabric.block.BlockEntityRegistration;
+import dev.averageanime.fabric.block.type.blockentity.FabricClothSackBlockEntity;
+import dev.averageanime.fabric.block.type.blockentity.FabricRationBoxBlockEntity;
 import dev.averageanime.fabric.block.DisplayBlockRegistration;
 import dev.averageanime.createfood.lib.storage.StorageAccess;
 import dev.averageanime.createfood.lib.platform.AddonSource;
@@ -157,21 +160,21 @@ public class FabricPlatform implements Platform {
 
     @Override
     public ClothSackBlockEntity createClothSackBlockEntity(BlockPos pos, BlockState state) {
-        return new dev.averageanime.fabric.block.type.blockentity.ClothSackBlockEntity(pos, state);
+        return new FabricClothSackBlockEntity(pos, state);
     }
 
     @Override
     public RationBoxBlockEntity createRationBoxBlockEntity(BlockPos pos, BlockState state) {
-        return new dev.averageanime.fabric.block.type.blockentity.RationBoxBlockEntity(pos, state);
+        return new FabricRationBoxBlockEntity(pos, state);
     }
 
     @Override
     public GenericDisplayBlockEntity createGenericDisplayPlateBlockEntity(BlockPos pos, BlockState state) {
-        return new dev.averageanime.fabric.block.type.blockentity.GenericDisplayBlockEntity(pos, state);
+        return new GenericDisplayBlockEntity(BlockEntityRegistration.GENERIC_DISPLAY_PLATE, pos, state);
     }
 
     @Override
-    public dev.averageanime.block.type.blockentity.LargeBowlBlockEntity createLargeBowlBlockEntity(BlockPos pos, BlockState state) {
-        return new dev.averageanime.fabric.block.type.blockentity.LargeBowlBlockEntity(pos, state);
+    public LargeBowlBlockEntity createLargeBowlBlockEntity(BlockPos pos, BlockState state) {
+        return new LargeBowlBlockEntity(BlockEntityRegistration.LARGE_BOWL, pos, state);
     }
 }

@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class ItemStackFinishUsingItemMixin {
 
     // Wraps Item#finishUsingItem specifically (not the outer ItemStack#finishUsingItem) so the
-    // EffectContext scope matches the item's own consumption logic; LivingEntityAddEffectMixin reads
+    // EffectContext scope matches the item's own consumption logic; LivingEntityMixin reads
     // it while the effects are applied. The tooltip mixins use the separate TooltipContext.
     @WrapOperation(method = "finishUsingItem",
             at = @At(value = "INVOKE",

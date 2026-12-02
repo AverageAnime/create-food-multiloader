@@ -91,6 +91,7 @@ public final class DisplayRegistry {
         register.add("kelp_roll_slice",            DisplayEntry.of(PLATE).maxStack(6).build(), DisplayEntry.of(SMALL_PLATE).build());
         register.add("meringue_cookie",            DisplayEntry.of(PLATE).maxStack(9).build(), DisplayEntry.of(SMALL_PLATE).build());
         register.add("kelp_roll",                  DisplayEntry.of(PLATE).maxStack(3).build());
+        register.add("cannoli",                    DisplayEntry.of(PLATE).maxStack(2).build());
         register.add("gelatin_dessert",            DisplayEntry.of(PLATE).maxStack(6).build(), DisplayEntry.of(SMALL_PLATE).build());
         register.add("scotch_egg_slice",           DisplayEntry.of(PLATE).maxStack(4).build(), DisplayEntry.of(SMALL_PLATE).build());
         register.add("slice",                      DisplayEntry.of(SMALL_PLATE).build());

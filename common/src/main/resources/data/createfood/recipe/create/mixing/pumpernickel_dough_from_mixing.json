@@ -2,7 +2,7 @@
     "type": "create:mixing",
     "ingredients": [
         {
-            "tag": "c:flours/wheat"
+            "tag": "c:baking_flour"
         },
         {
             "tag": "c:cocoa_powder"

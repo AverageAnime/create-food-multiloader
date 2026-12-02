@@ -10,8 +10,8 @@
     "ItemAccessorMixin",
     "ItemStackFinishUsingItemMixin",
     "ItemStackTooltipMixin",
-    "LivingEntityAddEffectMixin",
-    "PotionContentsTooltipMixin"
+    "LivingEntityMixin",
+    "PotionContentsMixin"
   ],
   "client": [],
   "server": [],

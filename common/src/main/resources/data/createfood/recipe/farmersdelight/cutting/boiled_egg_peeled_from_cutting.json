@@ -20,9 +20,9 @@
             }
         },
         {
+            "chance": 0.25,
             "item": {
-                "id": "createfood:eggshell",
-                "chance": 0.25
+                "id": "createfood:eggshell"
             }
         }
     ],

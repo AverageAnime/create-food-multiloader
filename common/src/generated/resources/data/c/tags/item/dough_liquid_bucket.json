@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "minecraft:water_bucket",
+      "required": false
+    },
+    {
+      "id": "#c:whey_bucket",
+      "required": false
+    }
+  ]
+}

@@ -34,7 +34,7 @@
             "tag": "c:foods/raw_pork"
         },
         {
-            "tag": "c:drinks/milk"
+            "tag": "c:any_milk_containers"
         }
     ],
     "recipe_book_tab": "meals",

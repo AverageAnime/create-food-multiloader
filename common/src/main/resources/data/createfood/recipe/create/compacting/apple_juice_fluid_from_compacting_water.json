@@ -17,6 +17,11 @@
         {
             "amount": 250,
             "id": "createfood:apple_juice"
+        },
+        {
+            "item": {
+                "id": "createfood:fruit_pomace"
+            }
         }
     ],
     "neoforge:conditions": [

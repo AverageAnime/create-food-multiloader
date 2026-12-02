@@ -7,8 +7,8 @@ import dev.averageanime.block.BlockFactory;
 import dev.averageanime.block.type.cake.CakeFoodBlock;
 import dev.averageanime.block.type.storage.ClothSackBlock;
 import dev.averageanime.block.type.storage.RationBoxBlock;
-import dev.averageanime.neoforge.item.storage.ClothSackItem;
-import dev.averageanime.neoforge.item.storage.RationBoxItem;
+import dev.averageanime.neoforge.item.storage.NeoForgeClothSackItem;
+import dev.averageanime.neoforge.item.storage.NeoForgeRationBoxItem;
 import dev.averageanime.util.Tooltips;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -56,12 +56,12 @@ public class BlockRegistration {
     public static final DeferredBlock<Block> RATION_BOX = registerBlockWithCustomItem("ration_box",
             () -> new RationBoxBlock(BlockBehaviour.Properties.of()
                     .strength(1.5f, 6.0f).sound(SoundType.WOOD).noOcclusion()),
-            block -> new RationBoxItem(block, new net.minecraft.world.item.Item.Properties()));
+            block -> new NeoForgeRationBoxItem(block, new net.minecraft.world.item.Item.Properties()));
 
     public static final DeferredBlock<Block> CLOTH_SACK = registerBlockWithCustomItem("cloth_sack",
             () -> new ClothSackBlock(BlockBehaviour.Properties.of()
                     .strength(1.0f, 2.0f).sound(SoundType.WOOL).noOcclusion()),
-            block -> new ClothSackItem(block, new net.minecraft.world.item.Item.Properties()));
+            block -> new NeoForgeClothSackItem(block, new net.minecraft.world.item.Item.Properties()));
 
     private static DeferredBlock<Block> registerBlockWithCustomItem(String name, Supplier<Block> blockSupplier,
                                                                     Function<Block, net.minecraft.world.item.Item> itemFactory) {

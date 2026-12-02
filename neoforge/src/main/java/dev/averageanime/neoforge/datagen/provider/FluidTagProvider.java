@@ -101,10 +101,24 @@ public class FluidTagProvider extends TagsProvider<Fluid> {
                 .addTag(fluidTag("any_milk"))
                 .addOptionalTag(fluidTag("buttermilk"));
 
-        // Oil or rendered tallow, for the recipes that fry in it.
+        // Oil or rendered tallow, for the recipes that fry in it, including the Fried Delights fryer
+        // recipes we ship. Fried Delights' own oil tag brings its sunflower oil; Create: Bitterballen's
+        // frying oil joins too, which is what retired our two donut recipes written for it alone.
+        // Neither foreign oil is made from frying fat (Bitterballen's reads c:vegetable_oil), so
+        // nothing here can feed itself.
         tag(fluidTag("frying_fat"))
                 .addTag(fluidTag("vegetable_oil"))
-                .addOptionalTag(fluidTag("tallow"));
+                .addOptionalTag(fluidTag("tallow"))
+                .addOptionalTag(modTag("ratatouille_fried_delights", "oil"))
+                .addOptional(ResourceLocation.parse("create_bic_bit:frying_oil"))
+                .addOptional(ResourceLocation.parse("create_bic_bit:flowing_frying_oil"));
+
+        // Water or whey, for the doughs mixed from water and for the protein and breakfast bars.
+        // Corn dough, juices, teas, soups and gelatin mix keep c:water. No dough or bar yields whey,
+        // so this can never feed itself.
+        tag(fluidTag("dough_liquid"))
+                .addTag(fluidTag("water"))
+                .addOptionalTag(fluidTag("whey"));
 
         // c:any_juice is for recipes that want juice but do not care which -- vinegar is the
         // one so far. Nesting the per-flavour tags rather than listing fluid ids means the
@@ -127,6 +141,13 @@ public class FluidTagProvider extends TagsProvider<Fluid> {
         tag(fluidTag("any_caramel"))
                 .addTag(fluidTag("caramel"))
                 .addOptionalTag(fluidTag("dulce_de_leche"));
+
+        // Honey or molasses, for the graham crackers, which took either as two separate recipes.
+        // Cane syrup and blackstrap stay out: the boiling steps that turn one into the next give
+        // sugar back, and must keep reading their own narrow tags.
+        tag(fluidTag("liquid_sweetener"))
+                .addOptionalTag(fluidTag("honey"))
+                .addOptionalTag(fluidTag("molasses"));
     }
 
     private static TagKey<Fluid> fluidTag(String id) {

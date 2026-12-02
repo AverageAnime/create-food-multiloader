@@ -18,6 +18,7 @@ public final class FluidRegistry {
     public static final FluidEntry APPLE_JUICE_FLUID_ENTRY = fluid("apple_juice",               3, 2);
     public static final FluidEntry APPLE_MILKSHAKE_FLUID_ENTRY = fluid("apple_milkshake",           2, 4);
     public static final FluidEntry APPLE_PIE_FILLING_FLUID_ENTRY = fluid("apple_pie_filling");
+    public static final FluidEntry BATTER_FLUID_ENTRY = fluid("batter");
     public static final FluidEntry BERRY_CREAM_FROSTING_FLUID_ENTRY = fluid("berry_cream_frosting");
     public static final FluidEntry BERRY_CUSTARD_FLUID_ENTRY = fluid("berry_custard",             1, 4);
     public static final FluidEntry BERRY_ICE_CREAM_FLUID_ENTRY = fluid("berry_ice_cream");
@@ -34,6 +35,7 @@ public final class FluidRegistry {
     public static final FluidEntry BUTTERSCOTCH_FLUID_ENTRY = fluid("butterscotch");
     public static final FluidEntry BUTTERSCOTCH_FUDGE_FLUID_ENTRY = fluid("butterscotch_fudge");
     public static final FluidEntry CACAO_BUTTER_FLUID_ENTRY = fluid("cacao_butter");
+    public static final FluidEntry CACAO_HUSK_TEA_FLUID_ENTRY = fluid("cacao_husk_tea");
     public static final FluidEntry CACAO_MASS_FLUID_ENTRY = fluid("cacao_mass");
     public static final FluidEntry CAKE_BATTER_FLUID_ENTRY = fluid("cake_batter",              2, 4);
     public static final FluidEntry CANE_SYRUP_FLUID_ENTRY = fluid("cane_syrup");
@@ -127,6 +129,7 @@ public final class FluidRegistry {
     public static final FluidEntry VEGETABLE_OIL_FLUID_ENTRY = fluid("vegetable_oil");
     public static final FluidEntry VINEGAR_FLUID_ENTRY = fluid("vinegar");
     public static final FluidEntry WAFFLE_BATTER_FLUID_ENTRY = fluid("waffle_batter");
+    public static final FluidEntry WHEY_FLUID_ENTRY = fluid("whey");
     public static final FluidEntry WHITE_CHOCOLATE_FLUID_ENTRY = fluid("white_chocolate");
     public static final FluidEntry WHITE_CHOCOLATE_FUDGE_FLUID_ENTRY = fluid("white_chocolate_fudge");
     public static final FluidEntry WHITE_CHOCOLATE_GANACHE_FLUID_ENTRY = fluid("white_chocolate_ganache").tex("white_chocolate_fudge");

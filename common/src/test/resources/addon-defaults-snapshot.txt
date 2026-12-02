@@ -416,11 +416,11 @@ farmersdelight:fruit_salad|minecraft:regeneration|600|0|0.35
 farmersdelight:fruit_salad|sweet_heart|600|0|0.25
 farmersdelight:fruit_salad|minecraft:luck|600|0|0.20
 farmersdelight:fruit_salad|farmers_blessing|600|0
-farmersdelight:glow_berry_custard|nourishment|1800|0
-farmersdelight:glow_berry_custard|minecraft:night_vision|1200|0
-farmersdelight:glow_berry_custard|minecraft:glowing|1200|0
-farmersdelight:glow_berry_custard|bonding|1200|0|0.50
-farmersdelight:glow_berry_custard|sugar_rush|1200|0|0.35
+farmersdelight:glow_berry_custard|nourishment|900|0
+farmersdelight:glow_berry_custard|minecraft:night_vision|900|0
+farmersdelight:glow_berry_custard|minecraft:glowing|900|0|0.50
+farmersdelight:glow_berry_custard|bonding|900|0|0.35
+farmersdelight:glow_berry_custard|sugar_rush|900|0|0.25
 farmersdelight:hamburger|nourishment|2400|0
 farmersdelight:hamburger|minecraft:strength|1200|1
 farmersdelight:hamburger|refreshing|1200|0
@@ -522,7 +522,7 @@ farmersdelight:cod_roll|11|-
 farmersdelight:dumplings|-|0.5
 farmersdelight:egg_sandwich|-|0.4
 farmersdelight:fruit_salad|-|0.8
-farmersdelight:glow_berry_custard|10|0.8
+farmersdelight:glow_berry_custard|8|1.0
 farmersdelight:hamburger|10|-
 farmersdelight:honey_cookie|-|0.6
 farmersdelight:kelp_roll_slice|2|-

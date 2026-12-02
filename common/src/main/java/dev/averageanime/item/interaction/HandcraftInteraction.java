@@ -36,6 +36,14 @@ public class HandcraftInteraction {
         return false;
     }
 
+    // One item use, as both loaders' item-use events see it. The main hand crafts; an off-hand use is
+    // only ever the follow-up the client sends after a two-slot craft already consumed the off-hand item.
+    public static boolean tryUse(ServerPlayer player, Level level, InteractionHand hand) {
+        return hand == InteractionHand.OFF_HAND
+                ? consumeRecentTwoHandCraft(player, level)
+                : tryHandcraft(player, level);
+    }
+
     public static boolean tryHandcraft(ServerPlayer player, Level level) {
         if (!ConfigValues.isHandcraftingEnabled()) return false;
 

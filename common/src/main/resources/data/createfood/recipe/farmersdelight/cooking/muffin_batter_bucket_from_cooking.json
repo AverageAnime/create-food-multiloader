@@ -3,7 +3,7 @@
   "experience": 0.35,
   "ingredients": [
     {
-      "tag": "c:flours/wheat"
+      "tag": "c:baking_flour"
     },
     {
       "tag": "c:sugar"

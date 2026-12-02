@@ -17,6 +17,13 @@
             "modid": "farmersdelight"
         },
         {
+            "type": "neoforge:not",
+            "value": {
+                "type": "neoforge:mod_loaded",
+                "modid": "sliceanddice"
+            }
+        },
+        {
             "type": "createfood:enabled",
             "id": "salt"
         }
@@ -27,6 +34,15 @@
             "values": [
                 "farmersdelight"
             ]
+        },
+        {
+            "condition": "fabric:not",
+            "value": {
+                "condition": "fabric:all_mods_loaded",
+                "values": [
+                    "sliceanddice"
+                ]
+            }
         },
         {
             "condition": "createfood:enabled",

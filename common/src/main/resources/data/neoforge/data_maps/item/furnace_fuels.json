@@ -2,6 +2,9 @@
   "values": {
     "createfood:tallow": {
       "burn_time": 800
+    },
+    "createfood:bagasse": {
+      "burn_time": 200
     }
   }
 }

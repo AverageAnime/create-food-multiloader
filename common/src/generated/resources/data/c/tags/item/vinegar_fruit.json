@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:fruits",
+      "required": false
+    },
+    {
+      "id": "#c:fruit_pomace",
+      "required": false
+    }
+  ]
+}

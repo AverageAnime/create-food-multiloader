@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "createfood:flowing_whey",
+      "required": false
+    },
+    {
+      "id": "createfood:whey",
+      "required": false
+    }
+  ]
+}

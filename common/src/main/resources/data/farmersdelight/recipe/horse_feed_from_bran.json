@@ -1,0 +1,55 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:mod_loaded",
+            "modid": "farmersdelight"
+        },
+        {
+            "type": "createfood:enabled",
+            "id": "farmersdelight:horse_feed"
+        },
+        {
+            "type": "createfood:enabled",
+            "id": "wheat_bran"
+        }
+    ],
+    "fabric:load_conditions": [
+        {
+            "condition": "fabric:all_mods_loaded",
+            "values": [
+                "farmersdelight"
+            ]
+        },
+        {
+            "condition": "createfood:enabled",
+            "id": "farmersdelight:horse_feed"
+        },
+        {
+            "condition": "createfood:enabled",
+            "id": "wheat_bran"
+        }
+    ],
+    "type": "minecraft:crafting_shapeless",
+    "category": "misc",
+    "ingredients": [
+        {
+            "tag": "c:wheat_bran"
+        },
+        {
+            "tag": "c:wheat_bran"
+        },
+        {
+            "tag": "c:apple"
+        },
+        {
+            "tag": "c:apple"
+        },
+        {
+            "item": "minecraft:golden_carrot"
+        }
+    ],
+    "result": {
+        "count": 1,
+        "id": "farmersdelight:horse_feed"
+    }
+}

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "createfood:flowing_batter",
+      "required": false
+    },
+    {
+      "id": "createfood:batter",
+      "required": false
+    }
+  ]
+}

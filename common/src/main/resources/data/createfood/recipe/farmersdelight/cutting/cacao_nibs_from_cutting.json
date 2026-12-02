@@ -1,0 +1,45 @@
+{
+    "type": "farmersdelight:cutting",
+    "ingredients": [
+        {
+            "item": "minecraft:cocoa_beans"
+        }
+    ],
+    "tool": {
+        "tag": "c:tools/rolling_pin"
+    },
+    "result": [
+        {
+            "item": {
+                "id": "createfood:cacao_nibs"
+            }
+        },
+        {
+            "item": {
+                "id": "createfood:cacao_husk"
+            }
+        }
+    ],
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:mod_loaded",
+            "modid": "farmersdelight"
+        },
+        {
+            "type": "createfood:enabled",
+            "id": "cacao_nibs"
+        }
+    ],
+    "fabric:load_conditions": [
+        {
+            "condition": "fabric:all_mods_loaded",
+            "values": [
+                "farmersdelight"
+            ]
+        },
+        {
+            "condition": "createfood:enabled",
+            "id": "cacao_nibs"
+        }
+    ]
+}

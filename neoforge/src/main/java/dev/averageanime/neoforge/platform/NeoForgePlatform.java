@@ -1,10 +1,13 @@
 package dev.averageanime.neoforge.platform;
 
 import dev.averageanime.block.type.blockentity.ClothSackBlockEntity;
+import dev.averageanime.block.type.blockentity.LargeBowlBlockEntity;
 import dev.averageanime.createfood.lib.block.GenericDisplayBlockEntity;
 import dev.averageanime.block.type.blockentity.RationBoxBlockEntity;
 import dev.averageanime.createfood.lib.storage.StorageAccess;
 import dev.averageanime.neoforge.block.BlockEntityRegistration;
+import dev.averageanime.neoforge.block.type.blockentity.NeoForgeClothSackBlockEntity;
+import dev.averageanime.neoforge.block.type.blockentity.NeoForgeRationBoxBlockEntity;
 import dev.averageanime.neoforge.block.DisplayBlockRegistration;
 import dev.averageanime.createfood.lib.platform.AddonSource;
 import dev.averageanime.platform.Platform;
@@ -158,21 +161,21 @@ public class NeoForgePlatform implements Platform {
 
     @Override
     public ClothSackBlockEntity createClothSackBlockEntity(BlockPos pos, BlockState state) {
-        return new dev.averageanime.neoforge.block.type.blockentity.ClothSackBlockEntity(pos, state);
+        return new NeoForgeClothSackBlockEntity(pos, state);
     }
 
     @Override
     public RationBoxBlockEntity createRationBoxBlockEntity(BlockPos pos, BlockState state) {
-        return new dev.averageanime.neoforge.block.type.blockentity.RationBoxBlockEntity(pos, state);
+        return new NeoForgeRationBoxBlockEntity(pos, state);
     }
 
     @Override
     public GenericDisplayBlockEntity createGenericDisplayPlateBlockEntity(BlockPos pos, BlockState state) {
-        return new dev.averageanime.neoforge.block.type.blockentity.GenericDisplayBlockEntity(pos, state);
+        return new GenericDisplayBlockEntity(BlockEntityRegistration.GENERIC_DISPLAY_PLATE.get(), pos, state);
     }
 
     @Override
-    public dev.averageanime.block.type.blockentity.LargeBowlBlockEntity createLargeBowlBlockEntity(BlockPos pos, BlockState state) {
-        return new dev.averageanime.neoforge.block.type.blockentity.LargeBowlBlockEntity(pos, state);
+    public LargeBowlBlockEntity createLargeBowlBlockEntity(BlockPos pos, BlockState state) {
+        return new LargeBowlBlockEntity(BlockEntityRegistration.LARGE_BOWL.get(), pos, state);
     }
 }

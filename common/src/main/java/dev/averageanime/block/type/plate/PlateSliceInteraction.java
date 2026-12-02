@@ -19,6 +19,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -51,6 +52,27 @@ public class PlateSliceInteraction {
 
     private static final TagKey<Item> ROLLING_PIN =
             TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "tools/rolling_pin"));
+
+    /**
+     * One use on a plate, as both loaders' events see it. A main-hand click that could not slice falls
+     * back to the off-hand, so a knife held there still works while the main hand holds something else.
+     */
+    public static InteractionResult tryInteract(Player player, Level level, InteractionHand hand,
+                                                BlockPos pos, BlockState state) {
+        boolean canCut = couldSlice(player, level, hand, pos, state);
+        boolean canCutOffhand = !canCut && hand == InteractionHand.MAIN_HAND
+                && couldSlice(player, level, InteractionHand.OFF_HAND, pos, state);
+        if (level.isClientSide()) {
+            return (canCut || canCutOffhand) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+        }
+        if (trySlice(player, level, hand, pos, state)) {
+            return InteractionResult.CONSUME;
+        }
+        if (canCutOffhand && trySlice(player, level, InteractionHand.OFF_HAND, pos, state)) {
+            return InteractionResult.CONSUME;
+        }
+        return InteractionResult.PASS;
+    }
 
     public static boolean couldSlice(Player player, Level level, InteractionHand hand,
                                      BlockPos pos, BlockState state) {

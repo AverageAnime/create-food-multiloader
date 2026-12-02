@@ -13,7 +13,7 @@
         {
             "type": "fluid_tag",
             "amount": 1000,
-            "fluid_tag": "minecraft:water"
+            "fluid_tag": "c:dough_liquid"
         }
     ],
     "results": [

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:cooking_milk_bottle",
+      "required": false
+    },
+    {
+      "id": "#c:cooking_milk_bucket",
+      "required": false
+    }
+  ]
+}

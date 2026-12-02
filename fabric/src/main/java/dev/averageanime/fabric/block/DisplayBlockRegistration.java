@@ -14,7 +14,7 @@ import dev.averageanime.block.type.plate.EmptyPlateBlock;
 import dev.averageanime.block.type.plate.EmptySmallPlateBlock;
 import dev.averageanime.block.type.plate.GenericDisplayPlateBlock;
 import dev.averageanime.fabric.CreateFood;
-import dev.averageanime.fabric.block.type.misc.FoodPlacementHandler;
+import dev.averageanime.fabric.block.type.misc.FoodPlacementEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -71,7 +71,7 @@ public class DisplayBlockRegistration {
         DisplayBlockSpecs.custom().forEach(DisplayBlockRegistration::registerDisplayBlock);
         registerBlockItems();
         CompatPlateBlocks.registerCompatiblePlates();
-        FoodPlacementHandler.register();
+        FoodPlacementEvents.register();
     }
 
     private static void registerDisplayBlock(DisplayBlockSpecs.Spec spec) {

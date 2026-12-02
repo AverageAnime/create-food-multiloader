@@ -16,10 +16,12 @@ public class BowlPlacementEvents {
         UseOnContext ctx = event.getUseOnContext();
         if (ctx.getPlayer() == null) return;
 
+        // Not ctx.getItemInHand(): in the BLOCK phase that is a copy, so shrinking it places for free.
+        // Create's hand crank and valve handles reach that phase first via ItemUseOverrides. (#69)
         boolean consumed = BowlPlacementInteraction.tryBowlPlacement(
                 ctx.getPlayer(), ctx.getLevel(),
                 ctx.getClickedPos(), ctx.getClickedFace(),
-                ctx.getItemInHand());
+                ctx.getPlayer().getItemInHand(ctx.getHand()));
         if (consumed) {
             event.cancelWithResult(ItemInteractionResult.sidedSuccess(ctx.getLevel().isClientSide()));
         }

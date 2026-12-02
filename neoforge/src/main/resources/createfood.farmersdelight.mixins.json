@@ -6,7 +6,7 @@
   "plugin": "dev.averageanime.neoforge.mixin.FarmersDelightCompatMixinPlugin",
   "mixins": [],
   "client": [
-    "CookingPotBubblesMixin"
+    "CookingPotBlockEntityMixin"
   ],
   "server": [],
   "injectors": {

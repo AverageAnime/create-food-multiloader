@@ -55,7 +55,7 @@
             "tag": "culturaldelights:cooked_chickens"
         },
         {
-            "tag": "c:foods/milk"
+            "tag": "c:cooking_milk_bottle"
         }
     ],
     "recipe_book_tab": "meals",

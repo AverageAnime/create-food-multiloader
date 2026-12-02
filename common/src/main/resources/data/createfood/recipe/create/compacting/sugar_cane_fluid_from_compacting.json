@@ -9,6 +9,12 @@
         {
             "amount": 250,
             "id": "createfood:sugar_cane_juice"
+        },
+        {
+            "chance": 0.5,
+            "item": {
+                "id": "createfood:bagasse"
+            }
         }
     ],
     "neoforge:conditions": [

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "c:chocolate_sugar_dough_small"
+    },
+    {
+      "tag": "c:frying_fat"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createfood:chocolate_cannoli_shell"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "createfood:enabled",
+      "id": "chocolate_cannoli_shell"
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "createfood:enabled",
+      "id": "chocolate_cannoli_shell"
+    }
+  ]
+}

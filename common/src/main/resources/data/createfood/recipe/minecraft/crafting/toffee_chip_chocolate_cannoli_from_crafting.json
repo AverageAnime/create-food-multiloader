@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "c:chocolate_cannoli"
+    },
+    {
+      "tag": "c:toffee_chips"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createfood:toffee_chip_chocolate_cannoli"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "createfood:enabled",
+      "id": "toffee_chip_chocolate_cannoli"
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "createfood:enabled",
+      "id": "toffee_chip_chocolate_cannoli"
+    }
+  ]
+}

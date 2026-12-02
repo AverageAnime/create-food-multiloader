@@ -31,7 +31,7 @@
             "item": "minecraft:wheat"
         },
         {
-            "item": "minecraft:water_bucket"
+            "tag": "c:dough_liquid_bucket"
         },
         {
             "tag": "c:crops/green_tea_leaves"

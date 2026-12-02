@@ -50,6 +50,11 @@
         {
             "amount": 250,
             "id": "farmersrespite:apple_cider"
+        },
+        {
+            "item": {
+                "id": "createfood:fruit_pomace"
+            }
         }
     ]
 }
